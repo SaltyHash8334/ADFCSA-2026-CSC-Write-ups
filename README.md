@@ -104,8 +104,8 @@ Categories: NX (13), BX (6), WX (6), CA (5), DX (2), TA (1), HA (1), AX (1), AD 
 | 34 | [Breakpoint](writeups/breakpoint.md) | Breakpoint | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 1100 pts | 6 flags — `FLAG{891de74b9da642098dcdc5a02cb7ace1}` … `FLAG{br0adcast_adm1ssion_k3y!}` |
 | 35 | [Human Advantage](writeups/human-advantage.md) | Human Advantage | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 1230 pts | 5 flags — `FLAG{ak9PL3Srk8t08pHIfbENreSFn0QOuhnP}` … `FLAG{CADUCEUS-HERALDS-SILVER-TONGUE}` |
 | 36 | [The Silence After](writeups/the-silence-after.md) | The Silence After | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 1440 pts | 6 flags — `FLAG{6c53d8b893a2cc1cb6d6049baeb2f65804c7f24311f84d79aa0cddb5981b85b6}` … `FLAG{4cf6cd2841832ba36a44fabe8d31172a}` |
-| 37 | [OpenPorts (Kelvin Harbour)](writeups/openports-kelvin-harbour.md) | — (off-board; documented from original event delivery) | Web Exploitation (WX) | Proficient · 5 flags (off-board task) | 5 flags — `FLAG{KH_XXE_a3d92c7b1e4f60852c8907a5d3b1e920}` … `FLAG{KH_STRONGROOM_9b1c7d5f3e2a4068ac05b9e3d1f7a2c48b64d0e5f9a3c6b2d8e0f4a1c7b3d9e5}` |
-| 38 | [OpenPorts](writeups/openports-whiskerbrook.md) | n/a — decommissioned (no longer on the ADFCSA-2026 board) | Web Exploitation (WX) | Novice · 1 flag (off-board task) | `FLAG{WB-VAULT-KEY-7734-HOUSEBLEND}` |
+| 37 | [OpenPorts (Kelvin Harbour)](writeups/openports-kelvin-harbour.md) | Off-board task (original CSC delivery) | Web Exploitation (WX) | Proficient · 5 flags (off-board task) | 5 flags — `FLAG{KH_XXE_a3d92c7b1e4f60852c8907a5d3b1e920}` … `FLAG{KH_STRONGROOM_9b1c7d5f3e2a4068ac05b9e3d1f7a2c48b64d0e5f9a3c6b2d8e0f4a1c7b3d9e5}` |
+| 38 | [OpenPorts](writeups/openports-whiskerbrook.md) | Off-board task (original CSC delivery) | Web Exploitation (WX) | Novice · 1 flag (off-board task) | `FLAG{WB-VAULT-KEY-7734-HOUSEBLEND}` |
 <!-- INDEX-END -->
 
 ---
