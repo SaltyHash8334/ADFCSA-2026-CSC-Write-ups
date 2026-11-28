@@ -52,7 +52,8 @@ from the gateway's DMZ network into the management network behind it.
 ## Attack chain at a glance
 
 ```text
- [1] /dana-admin  →  403       Flask returns 404 for a missing route, so 403 = route + auth wrapper
+ [1] /dana-admin → 403         Flask returns 404 for a missing route,
+      │  so 403 = the route exists and an auth wrapper is denying it
       ▼
  [2] Path-normalisation        _PathNormMiddleware sees "/../" and sets X_PATH_BYPASS=1
       │  /dana-admin/x/..%2fdana-admin/<route> keeps "/../" until after routing
