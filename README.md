@@ -3,7 +3,7 @@
 **Competition:** ADF CSA Cyber Skills Challenge 2026 (CSC), run on the FifthDomain platform
 **Team:** SaltyHash8334
 **Challenges solved:** 39 — 31 individual challenges and 8 multi-flag mission chains across all 15 missions
-**Flags recovered:** 72 `FLAG{...}` values across 39 entries (including every tier flag of the eight mission chains)
+**Flags recovered:** 76 `FLAG{...}` values across 39 entries (including every tier flag of the eight mission chains)
 **Status:** every flag in this repository was accepted by the platform during the event
 
 ---
@@ -63,7 +63,7 @@ eight are multi-flag mission chains (two to six flags captured per chain).
 ## Index
 
 <!-- INDEX-START -->
-**Entries:** 39 · **Flags:** 72 · **Body words:** 67,046
+**Entries:** 39 · **Flags:** 76 · **Body words:** 67,225
 
 Categories: NX (14), BX (6), WX (6), CA (5), DX (2), TA (1), HA (1), AX (1), AD (1), VA (1), OX (1)
 
@@ -100,7 +100,7 @@ Categories: NX (14), BX (6), WX (6), CA (5), DX (2), TA (1), HA (1), AX (1), AD 
 | 29 | [Unfathomable](writeups/unfathomable.md) | The Final Broadcast | Binary Exploitation (BX) | Expert · 340 pts | `FLAG{Vho5y6k77qCeMpPxrVkAotEyzgEGXTiE}` |
 | 30 | [Shadow Network](writeups/shadow-network.md) | Shadow Network | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 890 pts | 4 flags — `FLAG{VELORIS-CAMPAIGN-36EF6B06A828DE7F}` … `FLAG{VELORIS-MONITOR-3F8A6D2E9B0C4715}` |
 | 31 | [True North](writeups/true-north.md) | True North | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 1020 pts | 5 flags — `FLAG{75d41a0dd19ab116acdbcf81f259d3f7504dddfb582e38625d15b9f4ae965566}` … `FLAG{n0rs3ll_datadb_r00t_5c9a2f6b}` |
-| 32 | [Beneath the Surface](writeups/beneath-the-surface.md) | Beneath the Surface | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 2 of 6 flags (550 of 1,310 pts) | 2 flags — `FLAG{db1833f6136003fabae684e1fa6bca41}`, `FLAG{fa9ed5e57c60e86a5116675735aea928}` |
+| 32 | [Beneath the Surface](writeups/beneath-the-surface.md) | Beneath the Surface | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 6 of 6 flags (1,310 pts) | 6 flags — `FLAG{db1833f6136003fabae684e1fa6bca41}` … `FLAG{e92226d0ba1dcafa8aeb76099887365f8032a3f517cd987aaf34c0c8015e3602}` |
 | 33 | [Machine Breaker](writeups/machine-breaker.md) | Machine Breaker | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 1100 pts | 5 flags — `FLAG{7a3f8c1e2b9d4f6a8e5c2d1f3b7a9e4c}` … `FLAG{f0rg3d_th3_dec1s10n_3ngin3}` |
 | 34 | [Hunting the Signal](writeups/hunting-the-signal.md) | Hunting the Signal | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 890 pts | 4 flags — `FLAG{TG-CAMP-4B8E1F0A-7C2D-EXPORT-SIGN}` … `FLAG{9924f4c09b67c625b747aab35aaae884}` |
 | 35 | [Breakpoint](writeups/breakpoint.md) | Breakpoint | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 1100 pts | 6 flags — `FLAG{891de74b9da642098dcdc5a02cb7ace1}` … `FLAG{br0adcast_adm1ssion_k3y!}` |
@@ -171,8 +171,8 @@ appendices rather than described.
   is no longer recoverable we say so instead of reconstructing it plausibly.
 * Lab instances expire. The IPs in these write-ups belong to the original event instances and no
   longer answer; the challenges were later re-published on a *Write-Ups* board.
-* Where an instance shipped a defect that made a flag unreachable (two mission chains in this set),
-  the write-up says so and does not invent a value.
+* Where an instance shipped a defect that made a flag unreachable (one mission chain in this set —
+  Shadow Network), the write-up says so and does not invent a value.
 * Flags are reproduced exactly as accepted by the platform, including case and punctuation.
 
 ## Repository layout
