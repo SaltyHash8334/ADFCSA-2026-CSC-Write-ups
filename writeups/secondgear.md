@@ -9,6 +9,8 @@
 | **Target** | `10.5.38.86:8080` — nginx 1.15.12 fronting Werkzeug/3.0.3 (Python 3.11.17) |
 | **Flag** | `FLAG{SMUGGLING_Sm0947fh48D}` |
 
+**Print edition:** [`pdf/secondgear.pdf`](../pdf/secondgear.pdf)
+
 
 ## TL;DR
 
