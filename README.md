@@ -27,6 +27,7 @@ false starts that had to be disproved before the right idea could be believed.
 | Front matter | Mission, category, difficulty, points, target, flag |
 | TL;DR | The answer and the one-sentence flaw, for a reader in a hurry |
 | The brief | The official brief, quoted, with the flag format |
+| Attack chain at a glance | The whole chain as one ASCII diagram — host, trust boundary, credential, flag |
 | What we were looking at | Target inventory, artefacts supplied, credentials |
 | Reconnaissance | Numbered steps: command, output that mattered, what it established |
 | The investigation | The chronological hypothesis chain — including the wrong ones |
@@ -62,7 +63,7 @@ eight are multi-flag mission chains (two to six flags captured per chain).
 ## Index
 
 <!-- INDEX-START -->
-**Entries:** 39 · **Flags:** 72 · **Body words:** 66,752
+**Entries:** 39 · **Flags:** 72 · **Body words:** 66,929
 
 Categories: NX (14), BX (6), WX (6), CA (5), DX (2), TA (1), HA (1), AX (1), AD (1), VA (1), OX (1)
 
