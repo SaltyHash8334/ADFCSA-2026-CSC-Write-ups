@@ -9,6 +9,8 @@
 | **Target** | n/a — text-only cryptanalysis (no lab target) |
 | **Flag** | `FLAG{hamilton}` |
 
+**Print edition:** [`pdf/spin-me-right-round-like-a-rotor.pdf`](../pdf/spin-me-right-round-like-a-rotor.pdf)
+
 
 ## TL;DR
 
