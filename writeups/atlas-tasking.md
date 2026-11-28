@@ -9,7 +9,6 @@
 | **Target** | `10.3.164.151:9000` — `ATLASD v1.0` |
 | **Flag** | `FLAG{c0ffee1234deadbeef5678cafef00dba}` |
 
-![Challenge brief](../assets/atlas-tasking.png)
 
 ## TL;DR
 
@@ -262,5 +261,4 @@ returning the identical string through separate connections — no transcription
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (`10.3.164.151`), which expired at the end of the event; transcripts are the ones captured during the
-solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal
-brief screenshot was captured from that board.*
+solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
