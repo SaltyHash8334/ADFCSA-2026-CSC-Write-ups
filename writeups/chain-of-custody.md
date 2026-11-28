@@ -9,7 +9,6 @@
 | **Target** | `10.1.171.169:1337` — Brackwater CX-7 custody co-processor (raw line-oriented TCP) |
 | **Flag** | `FLAG{cx7_crt_fault_lll_0a46584d08f800f3}` |
 
-![Challenge brief](../assets/chain-of-custody.png)
 
 ## TL;DR
 
@@ -273,5 +272,4 @@ choices. One success is cryptographic proof, no plaintext assumptions needed, wh
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (`10.1.171.169:1337`), which expired at the end of the event; transcripts are the ones captured
-during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board,
-and the portal brief screenshot was captured from that board.*
+during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
