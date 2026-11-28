@@ -57,7 +57,8 @@ single long-lived TCP connection to port 9000.
       ▼
  [2] LLL lattice (dim 82)              recovers the unit private key ; d·G == INFO pubkey
       ▼
- [3] CONTROL challenge signed          proves key possession (SIGN_TAG ≠ CONTROL_TAG blocks replay)
+ [3] CONTROL challenge signed  proves key possession
+      │  (SIGN_TAG ≠ CONTROL_TAG blocks replay of the captured stamp)
       ▼
  [4] UNSEAL                            CBC padding oracle over IV' ‖ ct_i
       │  "seal intact" vs E07 bad padding ; 6,176 queries
