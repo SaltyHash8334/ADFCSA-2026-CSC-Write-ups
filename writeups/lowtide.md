@@ -9,6 +9,8 @@
 | **Target** | `10.7.80.101:8090` — Continuence (Confluence mock) knowledge portal |
 | **Flag** | `FLAG{Tfw_R3d1s_R00t_Wr1t3_2_SSH}` |
 
+**Print edition:** [`pdf/lowtide.pdf`](../pdf/lowtide.pdf)
+
 
 ## TL;DR
 
