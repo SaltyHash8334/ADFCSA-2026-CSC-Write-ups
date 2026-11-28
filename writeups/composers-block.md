@@ -9,6 +9,8 @@
 | **Target** | `10.4.90.253:8080` — Kelptide "Report Composer" (Node 18.20.8, Express 4.22.3, EJS 3.1.6) |
 | **Flag** | `FLAG{9f3c1a7e0d5b48627ea1c4f0b6d29e3a}` |
 
+**Print edition:** [`pdf/composers-block.pdf`](../pdf/composers-block.pdf)
+
 
 ## TL;DR
 
