@@ -44,6 +44,34 @@ Bramblewick's books are where the Relay settled accounts. The settlement manifes
 | Build | build-ci-05 `10.10.40.50` | reached from cache | writable root-cron script → flag 4 + deploy key |
 | Settle | settle-core-06 `10.10.50.60` | reached from build | key authorised for `settlement-svc` → sudo python3 → flags 5 & 6 |
 
+
+### Chain at a glance
+
+```text
+ [1] Jump  ops-jump-01 10.10.10.10    ssh operator@<access-ip> -p 2222
+      │  egress allow-list: portal-web-02:8080 only ; /etc/range/firewall.sh readable
+      ▼
+ [2] Portal  portal-web-02 10.10.20.20:8080   guest/guest (2 s timing oracle)
+      │  POST /profile stores Jinja2 → render_template_string → RCE
+      ├─▶ Balancing the Books_1  FLAG{e7cebac56eced4ff79c2dd13d6960f58}   + DSN
+      ▼
+ [3] DB  consign-db-03 10.10.20.30   SECURITY DEFINER calls consign_audit_log() unqualified
+      │  portal_ro has CREATE on public → shadow it → COPY … FROM PROGRAM
+      ├─▶ Balancing the Books_2  FLAG{f6ff0c1ffcc90b38a31b233091e3de99}
+      ▼
+ [4] Cache  cache-svc-04 10.10.30.40:6379   unauthenticated Redis 6.0.16
+      ├─▶ Balancing the Books_3  FLAG{ba6caf28fa728157df2611a702cd718f}   + build-agent key
+      ▼
+ [5] Build  build-ci-05 10.10.40.50   root cron runs /opt/deploy/publish.sh from a writable dir
+      ├─▶ Balancing the Books_4  FLAG{01a754c4bb0bcf2419e2e3c654d48c93}   + deploy key
+      ▼
+ [6] Settle  settle-core-06 10.10.50.60   key authorised for settlement-svc, not settle-deploy
+      │  sudo python3 (NOPASSWD) → root
+      ├─▶ Balancing the Books_5  FLAG{4cf6cd2841832ba36a44fabe8d31172a}
+      └─▶ Balancing the Books_6 (crown)
+          FLAG{6c53d8b893a2cc1cb6d6049baeb2f65804c7f24311f84d79aa0cddb5981b85b6}
+```
+
 ## Flag ledger
 
 | Flag | Slot | Host / path |
