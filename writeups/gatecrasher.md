@@ -49,6 +49,23 @@ is a Pulse Secure VPN-gateway look-alike, so we expected `/dana-*` routes and a 
 question the brief leaves is whether someone starting with nothing but the public address can cross
 from the gateway's DMZ network into the management network behind it.
 
+## Attack chain at a glance
+
+```text
+ [1] /dana-admin  →  403       Flask returns 404 for a missing route, so 403 = route + auth wrapper
+      ▼
+ [2] Path-normalisation        _PathNormMiddleware sees "/../" and sets X_PATH_BYPASS=1
+      │  /dana-admin/x/..%2fdana-admin/<route> keeps "/../" until after routing
+      ▼
+ [3] diag/ping?target=         subprocess.run(f"ping -c 1 {target}", shell=True)
+      │  denylist blocks space ; ` | but not $ ( )  →  $(...) with $IFS and ${PWD%app}
+      ▼
+ [4] root RCE → shell          service account ~/.config holds vault SSH material
+      ▼
+ [5] Management host           master recovery identifier
+      └─▶ FLAG{f99b2a33a136c8901cc2367d2dec82eaee690abb762586cb93672e0aed91d854}
+```
+
 ## Reconnaissance
 
 1. Port and banner.
