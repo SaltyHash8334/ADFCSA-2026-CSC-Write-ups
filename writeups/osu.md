@@ -9,6 +9,8 @@
 | **Target** | `10.5.128.157:2222` — Debian 12 container, SSH forced-menu |
 | **Flag** | `FLAG{0s_3xpl0itat1on_P@th_FTW}` |
 
+**Print edition:** [`pdf/osu.pdf`](../pdf/osu.pdf)
+
 
 ## TL;DR
 
