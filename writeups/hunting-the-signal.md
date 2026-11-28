@@ -43,6 +43,29 @@ Nordvik signs the export manifests moving the campaign's hardware. We were insid
 | Identity | `dir-01` `10.10.3.10:389` | reached from build-01 | LDAP `vault_admin.telephoneNumber` = SSH password |
 | Secure | `vault-01` `10.10.4.10:22` | reached from build-01 | logrotate postrotate hook → campaign identifier |
 
+
+### Chain at a glance
+
+```text
+ [0] op-entry 10.10.0.5 (attack box)   →  only portal-01:8080 reachable
+      ▼
+ [1] App  portal-01 10.10.1.10:8080   Spring Boot logs URI + User-Agent via Log4j2
+      │  ${jndi:ldap://…} → length-preserving proxy → ExecTemplateJDK8 → reverse shell (root)
+      ├─▶ Cold Front_1  FLAG{84abfe52ae716913251015f8ac501557}
+      │  /etc/hosts → mongo-01, build-01
+      ▼
+ [2] Data  mongo-01 10.10.2.10:3000   aggregation pipeline injection ($lookup oracle)
+      │  service_accounts: sha1(username:password) → rockyou → svc_cicd / football1
+      ├─▶ Cold Front_2  FLAG{e3128d02bcb4aa91524deb27891725cd}   (build-01)
+      │  /opt/drone/drone_api.py → LDAP bind cn=svc_deploy
+      ▼
+ [3] Identity  dir-01 10.10.3.10:389   uid=vault_admin telephoneNumber = vault SSH password
+      ▼
+ [4] Secure  vault-01 10.10.4.10:22   sudo logrotate → world-writable postrotate hook
+      ├─▶ Cold Front_3  FLAG{9924f4c09b67c625b747aab35aaae884}
+      └─▶ Cold Front_4  FLAG{TG-CAMP-4B8E1F0A-7C2D-EXPORT-SIGN}
+```
+
 ## Flag ledger
 
 | Flag | Slot | Host / path |
