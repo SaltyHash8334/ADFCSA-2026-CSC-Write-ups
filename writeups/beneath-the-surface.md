@@ -296,6 +296,29 @@ slot, so the two accepted slots are 550 of the mission's 1,310 points.
 | `FLAG{db1833f6136003fabae684e1fa6bca41}` | Data Drain_1 (340) | webfront — Nunjucks SSTI as `nodeapp` |
 | `FLAG{fa9ed5e57c60e86a5116675735aea928}` | Data Drain_3 (210) | appserver — `GET /api/datasets/OTk5` |
 
+
+### Chain at a glance
+
+```text
+ [1] toolbox 10.10.10.5           ssh pentest / DrayburnOps2026!
+      │ INPUT allow-list: only webfront answers
+      ▼
+ [2] webfront 10.10.10.20:3000    dag-portal (Express 4 / Node 14)
+      │ /admin is a tarpit (rate-limit key collapses to ::/56) → found a fetch instead
+      │ SSRF → http://0177.0.0.1:7070/health → INTERNAL_API_KEY 987ffbd08936047ace593e7ad931801d
+      │ JWT kid=/dev/null → empty HMAC key → admin console
+      │ Nunjucks SSTI → execSync → nodeapp
+      ├─▶ Data Drain_1  FLAG{db1833f6136003fabae684e1fa6bca41}
+      ▼
+ [3] appserver 10.10.20.10:5000   dataset API (X-API-Key)
+      │ GET /api/datasets/OTk5  →  BOLA: ldap_sync_config (LDAP host + sync password)
+      ├─▶ Data Drain_3  FLAG{fa9ed5e57c60e86a5116675735aea928}
+      ▼
+ [4] msgqueue 10.10.20.30:1883    ✗ marker inside the image; no retained messages
+ [5] directory 10.10.30.10:389    ✗ needs an appserver-sourced identity
+ [6] vault 10.10.30.20:22         ✗ trusts the appserver address + one identity key
+```
+
 ## Where we got stuck
 
 * **Data Drain_2 (210) — appserver SSH.** The password-authenticated sshd on `10.10.20.10` rejected
