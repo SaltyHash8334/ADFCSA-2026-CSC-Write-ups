@@ -83,7 +83,7 @@ From there it was ordinary legacy-system recon. `LIST` enumerated the datasets, 
 
 ### Where we got stuck
 
-The admin console and `/api/login` were the slowest dead end: parameterised queries, only two valid users, and 10 s/20 s sleeps made brute force hopeless — ~85k attempts produced nothing. What unblocked it was abandoning the SQL mental model entirely and treating the search box as a *fixed-width record* interface, which the `/about` migration note and the 80-character warning had been hinting at all along. The `%`-doubling behaviour then handed us the measuring stick for the boundary.
+The admin console and `/api/login` were the slowest dead end: parameterised queries, only two valid users, and 10 s/20 s sleeps made brute force hopeless — ~85k attempts produced nothing. What unblocked it was abandoning the SQL mental model entirely and treating the search box as a *fixed-width record* interface, which the `/about` migration note and the 80-character warning had been pointing to all along. The `%`-doubling behaviour then handed us the measuring stick for the boundary.
 
 ## The breakthrough
 
@@ -170,7 +170,7 @@ The clue that broke the deadlock was lexical, not technical: the mock returned `
 - **The login timing split (10 s vs 20 s) is a username oracle**, not a path — brute force is hopeless by design.
 - **The ACL is a raw string compare** — quoting the identifier moves it past the check while the parser still resolves it.
 - **Entry 12's leetspeak "login attempt" is a breadcrumb, not a credential** — don't chase it.
-- **The flag is split across three records, not one** — order by ID and concatenate the data fields; the `SECTION_1/2/3` markers are the ordering hint.
+- **The flag is split across three records, not one** — order by ID and concatenate the data fields; the `SECTION_1/2/3` markers are the ordering cue.
 - **`/api/command` needs an in-memory session token from a login that sleeps 10–20 s per attempt** — the token gate is a decoy; the overflow path bypasses it entirely.
 
 ## Defending against this
