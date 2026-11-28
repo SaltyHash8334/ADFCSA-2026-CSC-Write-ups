@@ -9,6 +9,8 @@
 | **Target** | `10.2.105.46:8080` — Helix BMS (Node/Express retro-SCADA console) |
 | **Flag** | `FLAG{helix_bms_csw22_prototype_pollution_rce_9f4c2a}` |
 
+**Print edition:** [`pdf/lights-out.pdf`](../pdf/lights-out.pdf)
+
 
 ## TL;DR
 
