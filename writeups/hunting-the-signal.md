@@ -221,7 +221,7 @@ The exploitation had two subtleties worth recording. The JNDI reference's `javaC
 - **The SUID `find` is owned by `vault_admin`, not root** — a decoy; the writable logrotate hook is the real privesc.
 - **`$lookup` with an empty sub-pipeline is the enumeration oracle** — it errors differently for an existing versus a missing collection, so no field-name knowledge is needed.
 - **The `administrators` row carries a fake-but-plausible password** (`Dk9#mQ7Lv2^`) specifically to burn time — the note "ROTATED … DO NOT USE" is the designers' honesty leaking through.
-- **No banner hinted at Log4j** — the disassembly of `PortalController.class` is what proved every handler is a stub and the logging filter is the only real logic; the callback then confirmed the lookup.
+- **No banner pointed at Log4j** — the disassembly of `PortalController.class` is what proved every handler is a stub and the logging filter is the only real logic; the callback then confirmed the lookup.
 
 ## Defending against this
 
