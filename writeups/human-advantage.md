@@ -42,6 +42,27 @@ Meridian's restricted tier holds the campaign access identifier used to authenti
 | Data | cicd-server `10.10.2.30`; db-server `10.10.2.20` | reached from app | Garden API → Concourse token → flag 4 + vault key; InfluxDB → flag 3 |
 | Restricted | vault `10.10.3.20` | reached from data | rbash → `sudo system-report` → `less` escape → crown flag |
 
+
+### Chain at a glance
+
+```text
+ [1] DMZ portal 10.10.0.20:3000   onboarding induction → jharris / Staff2024#
+      │  GraphQL: users { privateNotes }  →  nodeapp private_notes
+      ├─▶ CADUCEUS_1  FLAG{mrd_svc_pmEM98gG3rMx4piSwxaj0ibw3IvYWLTMmbFWpvGO}
+      │  Pug SSTI → nodeapp SSH key
+      ▼
+ [2] Application 10.10.1.10:8000   SAML NameID injection → admin JWT → LFI
+      ├─▶ CADUCEUS_2  FLAG{CADUCEUS-TWIN-SERPENTS-UNCOILED}
+      ▼
+ [3] Data  db-server 10.10.2.20   InfluxDB deployment_metrics tag
+      ├─▶ CADUCEUS_3  FLAG{70be6e5067cfb89ba4cfa3ca65739731ed17bb8e}
+      │  cicd-server 10.10.2.30   Garden API → Concourse token → vault key
+      ├─▶ CADUCEUS_4  FLAG{CADUCEUS-HERALDS-SILVER-TONGUE}
+      ▼
+ [4] Restricted vault 10.10.3.20   rbash → sudo system-report → less → !sh
+      └─▶ CADUCEUS_5  FLAG{ak9PL3Srk8t08pHIfbENreSFn0QOuhnP}  (sha256 matches /opt/verifier)
+```
+
 ## Flag ledger
 
 | Flag | Slot | Host / path |
