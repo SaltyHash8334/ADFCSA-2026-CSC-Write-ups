@@ -9,7 +9,6 @@
 | **Target** | `10.2.5.24:2222` — SSH operations toolbox |
 | **Flags** | 5 flags — `FLAG{ak9PL3Srk8t08pHIfbENreSFn0QOuhnP}`<br>`FLAG{mrd_svc_pmEM98gG3rMx4piSwxaj0ibw3IvYWLTMmbFWpvGO}`<br>`FLAG{CADUCEUS-TWIN-SERPENTS-UNCOILED}`<br>`FLAG{70be6e5067cfb89ba4cfa3ca65739731ed17bb8e}`<br>`FLAG{CADUCEUS-HERALDS-SILVER-TONGUE}` |
 
-![Challenge brief](../assets/human-advantage.png)
 
 ## TL;DR
 
@@ -181,4 +180,4 @@ vault_deploy key -> rbash -> sudo system-report -> less !sh -> crown flag
 
 ---
 
-*Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance (10.2.5.24), which expired at the end of the event; transcripts are the ones captured during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal brief screenshot was captured from that board.*
+*Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance (10.2.5.24), which expired at the end of the event; transcripts are the ones captured during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
