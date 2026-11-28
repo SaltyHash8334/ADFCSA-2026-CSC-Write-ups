@@ -115,8 +115,8 @@ Categories: NX (14), BX (6), WX (6), CA (5), DX (2), TA (1), HA (1), AX (1), AD 
 
 ### Working the board
 
-The portal is a Cognito/Amplify SPA with a short session TTL, a paginated challenge table and
-presigned-S3 handouts. Practical lessons that shaped every entry here:
+The board paginates its task list, gives every lab its own access IP, and serves handouts as
+short-lived download links. Practical lessons that shaped every entry here:
 
 * **Pull the competition's own VPN profile before diagnosing a target.** A profile from an earlier
   event handshakes perfectly and forwards nothing: `wg show` shows megabytes sent and a few hundred
