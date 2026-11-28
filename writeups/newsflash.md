@@ -9,6 +9,8 @@
 | **Target** | `10.3.209.244` — Apache 2.4.52 / PHP 8.1 / WordPress + MySQL 8; SSH `:2222`; evaluator `:4000` |
 | **Flag** | `FLAG{6ed8245c60ec4abb4fd2bf0821d45165}` |
 
+**Print edition:** [`pdf/newsflash.pdf`](../pdf/newsflash.pdf)
+
 ## TL;DR
 
 NewsFlash is a WordPress newsroom with a custom plugin, *NewsFlash Media Manager*
