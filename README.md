@@ -63,7 +63,7 @@ eight are multi-flag mission chains (two to six flags captured per chain).
 ## Index
 
 <!-- INDEX-START -->
-**Entries:** 39 · **Flags:** 72 · **Body words:** 66,929
+**Entries:** 39 · **Flags:** 72 · **Body words:** 67,046
 
 Categories: NX (14), BX (6), WX (6), CA (5), DX (2), TA (1), HA (1), AX (1), AD (1), VA (1), OX (1)
 
@@ -109,6 +109,18 @@ Categories: NX (14), BX (6), WX (6), CA (5), DX (2), TA (1), HA (1), AX (1), AD 
 | 38 | [OpenPorts (Kelvin Harbour)](writeups/openports-kelvin-harbour.md) | Off-board task (original CSC delivery) | Web Exploitation (WX) | Proficient · 5 flags (off-board task) | 5 flags — `FLAG{KH_XXE_a3d92c7b1e4f60852c8907a5d3b1e920}` … `FLAG{KH_STRONGROOM_9b1c7d5f3e2a4068ac05b9e3d1f7a2c48b64d0e5f9a3c6b2d8e0f4a1c7b3d9e5}` |
 | 39 | [OpenPorts](writeups/openports-whiskerbrook.md) | Off-board task (original CSC delivery) | Web Exploitation (WX) | Novice · 1 flag (off-board task) | `FLAG{WB-VAULT-KEY-7734-HOUSEBLEND}` |
 <!-- INDEX-END -->
+
+---
+
+## Print editions
+
+Every write-up is also rendered as a styled PDF — the same content, laid out like the write-ups we
+learn from: stat cards, tinted section headers, window-framed code blocks and a kill-shot flag panel.
+
+* **[The whole submission](pdf/ADFCSA-2026-CSC-Write-Ups.pdf)** — 369 pages, in mission order.
+* **One PDF per challenge** — `pdf/<slug>.pdf`, linked at the top of each write-up.
+* Build kit and method: [`pdf/README.md`](pdf/README.md) (Markdown → HTML → Chromium print, CSS in
+  `pdf/style.css`; the Markdown stays the source of truth).
 
 ---
 
