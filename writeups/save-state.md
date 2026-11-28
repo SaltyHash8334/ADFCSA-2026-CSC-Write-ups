@@ -44,6 +44,26 @@ In the story this is the Nullarbor Freight Union's continuity console, and the g
 sealed marker for one record, `cr-2001`. The brief's key phrase — "get there another way" — framed
 the challenge: we would not be defeating the sealed-record check, but the trust boundary around it.
 
+## Attack chain at a glance
+
+```text
+ [1] sv1 workspace token   base64url("v=sv1&ws=" + b64(serialize($state))
+      │                     + "&owner=…") + "." + 64 hex signature
+      │  signature = sha256(WORKSPACE_SECRET . payload)   ← prefix MAC, not HMAC
+      ▼
+ [2] Length extension      append "&ws=<evil serialized state>", padding percent-encoded
+      │  parser keeps the LAST duplicate key → the signed "&owner=j.okafor" still passes
+      ▼
+ [3] PHP gadget            WorkspaceState::__destruct() → PlanRenderer::flush()
+      │  = file_put_contents($cachePath, $markup)  ← arbitrary write
+      ▼
+ [4] www-data shell        /var/www/public/sv_shell.php  →  ?c=id
+      ├─▶ env: RECORDS_SVC_URL + RECORDS_SVC_TOKEN
+      ▼
+ [5] records service       GET /records/cr-2001/material  (sealed record body)
+      └─▶ FLAG{74db14d69a32f790c2f3c93e9b2b30a7}
+```
+
 ## Reconnaissance
 
 1. Port scan and login.
