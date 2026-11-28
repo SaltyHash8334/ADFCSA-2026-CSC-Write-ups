@@ -9,6 +9,8 @@
 | **Target** | `http://10.4.79.214:8080` — Werkzeug/3.1.9 Python/3.11.17 |
 | **Flag** | `FLAG{8271062be747980d6a80b631b6ad1cca}` |
 
+**Print edition:** [`pdf/countersign.pdf`](../pdf/countersign.pdf)
+
 
 ## TL;DR
 
