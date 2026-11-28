@@ -43,6 +43,23 @@ not a password. Port 80's bait page and the OpenSSH banner on 8000 were delibera
 holds the flag. The objective is traffic that only flows *between* the two other containers on the
 bridge, and the `attacker` box we were handed is positioned to see it.
 
+## Attack chain at a glance
+
+```text
+ [1] attacker container        tcpdump + arpspoof with cap_net_admin,cap_net_raw=ep
+      │  net.ipv4.ip_forward=1  →  two-way ARP spoof, no root needed
+      ▼
+ [2] victim has NO listeners   it polls http://172.25.0.3/get_flag every few seconds
+      │  segment=N&last_confirmation=M&secret=I_am_the_one_who_knows
+      ▼
+ [3] Server answers only the victim's IP ("You don't have access to this." for anyone else)
+      ▼
+ [4] MITM both directions      responses are random lowercase-hex blobs whose LENGTH is
+      │  2 × ord(flag char)  →  decode len(body)/2 per segment
+      └─▶ sentinel 140,152,130,142,246 → 70,76,65,71,123 → FLAG{4r9hH.._wH0_P01S0n3D_7H3_w3LL!?}
+          (segment 37 returns the literal body "Finished.")
+```
+
 ## Reconnaissance
 
 1. Identify the listening services.
