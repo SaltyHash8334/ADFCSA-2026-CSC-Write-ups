@@ -9,6 +9,8 @@
 | **Target** | `10.0.137.164:2222` — SSH (op-entry attack box) |
 | **Flags** | 4 flags — `FLAG{TG-CAMP-4B8E1F0A-7C2D-EXPORT-SIGN}`<br>`FLAG{84abfe52ae716913251015f8ac501557}`<br>`FLAG{e3128d02bcb4aa91524deb27891725cd}`<br>`FLAG{9924f4c09b67c625b747aab35aaae884}` |
 
+**Print edition:** [`pdf/hunting-the-signal.pdf`](../pdf/hunting-the-signal.pdf)
+
 
 ## TL;DR
 
