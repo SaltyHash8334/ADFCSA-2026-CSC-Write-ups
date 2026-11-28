@@ -48,7 +48,7 @@ file drop, returning the deploy-time secret in the HTTP response.
 The story is a building-management desk for a 22-floor tower, and the secret is deliberately
 designed to be unreadable from any API, download or log surface — it only exists on-box, owned by
 the `helix` service account, so the only way to read it is to execute code *as* that account. The
-only attachment was a dependency manifest, which is a strong hint that the vulnerability is in a
+only attachment was a dependency manifest, which is a strong indication that the vulnerability is in a
 library rather than in custom logic — and of the five named dependencies, only one carries a public
 prototype-pollution history.
 
