@@ -311,5 +311,4 @@ turned "secure enough" from an opinion into a four-request contract.
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (10.3.209.244), which expired at the end of the event; transcripts are the ones captured during the
-solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal
-brief screenshot was captured from that board.*
+solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
