@@ -9,7 +9,6 @@
 | **Target** | `10.7.100.23:5000` — Flask/Werkzeug 2.0.1, Python 3.9.22 |
 | **Flag** | `FLAG{M41nfr4m3_Br34ch_1n_Pr0gr3ss}` |
 
-![Challenge brief](../assets/legacy-service.png)
 
 ## TL;DR
 
@@ -196,4 +195,4 @@ QUERY 'RESTRICTED_RECORDS'                # ACL bypass -> 3 TOP_SECRET records
 
 ---
 
-*Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance (10.7.100.23), which expired at the end of the event; transcripts are the ones captured during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal brief screenshot was captured from that board.*
+*Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance (10.7.100.23), which expired at the end of the event; transcripts are the ones captured during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
