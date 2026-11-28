@@ -9,7 +9,6 @@
 | **Target** | `10.0.54.237:9700` — provisioning-vault daemon |
 | **Flag** | `FLAG{Vho5y6k77qCeMpPxrVkAotEyzgEGXTiE}` |
 
-![Challenge brief](../assets/unfathomable.png)
 
 ## TL;DR
 
@@ -276,5 +275,4 @@ path the seccomp allow-list was built to permit.
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (`10.0.54.237`), which expired at the end of the event; transcripts are the ones captured during the
-solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal
-brief screenshot was captured from that board.*
+solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
