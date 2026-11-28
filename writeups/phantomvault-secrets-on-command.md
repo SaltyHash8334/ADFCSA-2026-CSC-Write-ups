@@ -42,7 +42,7 @@ returns the admin vault and the flag stored in it.
 | Supplied artefacts | none — but the app ships its own source via a source map |
 | Credentials | none; a throwaway registered account was used for controls |
 
-The brief's hint — that a product's "smart AI" is exactly where an adaptive threat would hide — told
+The brief's framing — that a product's "smart AI" is exactly where an adaptive threat would hide — told
 us where to look before we opened a single port. The deliverable was to treat the vault as a normal
 attacker would and see whether the AI layer could be made to hand over someone else's secrets. We
 went in with no credentials and no attachments; everything we needed turned out to be shipped with
@@ -212,7 +212,7 @@ account could never have produced it.
 
 ## How we solved it — reasoning
 
-1. **Trust the brief's hint, then verify it against the target.** "A product's smart AI is exactly
+1. **Trust the brief, then verify it against the target.** "A product's smart AI is exactly
    where such a thing would hide" said the chatbot was the seam, and the standard CRA artefact
    `bundle.js.map` answered `200` — so the reveal was one download plus a `sourcesContent`
    extraction rather than any real reverse engineering.
