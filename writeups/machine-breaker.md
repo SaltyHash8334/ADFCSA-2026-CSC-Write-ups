@@ -13,7 +13,7 @@
 
 ## TL;DR
 
-A five-host chain behind Novellent Data Systems' public HR portal. The edge is a Spring-Boot/Tomcat portal that logs the `X-Api-Version` header with a vulnerable Log4j — Log4Shell gives the first shell as `webapp`. Bundled MySQL credentials plus a root mysqld and the `FILE` privilege become a UDF root shell; a stale CI key in `/var/backups` opens the DevOps Gitea box; a deleted `.env.prod` in git history yields the Flask secret key; forging an admin session turns a `ping` wrapper into command injection; and the platform API's `REDIS_PW` unlocks a root-owned Redis that writes an `authorized_keys`. On the vault, a `sudoedit` wildcard rule (CVE-2023-22809) is root.
+A five-host chain behind Novellent Data Systems' public HR portal. The edge is a Spring-Boot/Tomcat portal that logs the `X-Api-Version` header with a vulnerable Log4j — Log4Shell gives the first shell as `webapp`. Bundled MySQL credentials plus a root mysqld and the `FILE` privilege become a UDF root shell; a stale CI key in `/var/backups` opens the DevOps Gitea box; a deleted `.env.prod` in git history yields the Flask secret key; forging an admin session turns a `ping` wrapper into command injection; and the management API's `REDIS_PW` unlocks a root-owned Redis that writes an `authorized_keys`. On the vault, a `sudoedit` wildcard rule (CVE-2023-22809) is root.
 
 ## The brief
 
