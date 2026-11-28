@@ -9,6 +9,8 @@
 | **Target** | `10.7.56.133:3000` — Werkzeug/3.1.9 (Python 3.11.16) |
 | **Flags** | 5 flags — `FLAG{KH_XXE_a3d92c7b1e4f60852c8907a5d3b1e920}`<br>`FLAG{KH_SSTI_5f8c2a1b9d3e7046af10b3c5e2d9f4a1}`<br>`FLAG{KH_ENVIRON_7d4b8f1e3c5a9207bf80e2d1a6b5c9f3}`<br>`FLAG{KH_ROTATION_2c9d5f1a8b3e6074af102b5c9e7d4f31}`<br>`FLAG{KH_STRONGROOM_9b1c7d5f3e2a4068ac05b9e3d1f7a2c48b64d0e5f9a3c6b2d8e0f4a1c7b3d9e5}` |
 
+**Print edition:** [`pdf/openports-kelvin-harbour.pdf`](../pdf/openports-kelvin-harbour.pdf)
+
 ## TL;DR
 
 Kelvin Harbour Freight's dispatch portal is a Flask app exposing three independent web flaws that
