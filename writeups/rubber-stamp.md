@@ -9,7 +9,6 @@
 | **Target** | `10.3.181.12:9000` — Tollwright TM-7 freight-seal terminal, `TW-ATTEST/2` line-framed JSON |
 | **Flag** | `FLAG{e87af542e022f366ddc4285f9326331e869a04d6}` |
 
-![Challenge brief](../assets/rubber-stamp.png)
 
 ## TL;DR
 
@@ -302,5 +301,4 @@ flag and the seal key are per-connection and per-process respectively — reconn
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (`10.3.181.12:9000`), which expired at the end of the event; transcripts are the ones captured
-during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board,
-and the portal brief screenshot was captured from that board.*
+during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
