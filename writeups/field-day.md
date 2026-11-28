@@ -9,7 +9,6 @@
 | **Target** | `attest-gw-01:8765` — Verdant Furrow attestation service (HTTP API) |
 | **Flag** | `FLAG{5175cbfcc3b1d5b264756cbe26c4b118fb6b15771769a17315f0126fe7a2adf1}` |
 
-![Challenge brief](../assets/field-day.png)
 
 ## TL;DR
 
@@ -247,5 +246,4 @@ bound produces exactly one `d` that verifies.
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (`attest-gw-01:8765`), which expired at the end of the event; transcripts are the ones captured
-during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board,
-and the portal brief screenshot was captured from that board.*
+during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
