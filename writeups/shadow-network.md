@@ -42,6 +42,30 @@ Veloris Dynamics is the Relay vendor whose deployment pipeline carries every att
 | Tier 2 | `10.10.2.20:8080` monitoring (Spring Boot) | reached from ci-runner | Actuator `/env` leaks vault SSH key + flag 3 |
 | Tier 3 | `10.10.3.10` vault (H2) | reached from monitoring | H2 `FILE_READ()` → flag 4 (campaign identifier) |
 
+
+### Chain at a glance
+
+```text
+ [0] operator workstation 10.6.17.157:22022  →  only tier 1 of 10.10.0.0/16
+      ▼
+ [1] identity 10.10.1.20   anonymous FTP write → /var/ftp/incoming
+      │  cron: run-parts (payload must have NO dot) → ldap_admin
+      │  /etc/ldap/slapd.conf root password = flag ; LDAP shows ci_deploy sshPrivateKey
+      ├─▶ Cobalt Conduit_2  FLAG{Lyra-Root-07032c195469}
+      ▼
+ [2] ci-runner 10.10.2.10   ssh ci_deploy ; python3.11 cap_setuid+ep → root
+      ├─▶ Cobalt Conduit_3  FLAG{VELORIS-PIPELINE-B4E2F09A7C1D3856}
+      ▼
+ [3] monitoring 10.10.2.20:8080  Spring Boot actuator /env (show-values=ALWAYS)
+      ├─▶ Cobalt Conduit_4  FLAG{VELORIS-MONITOR-3F8A6D2E9B0C4715}   + vault SSH key
+      ▼
+ [4] vault 10.10.3.10       H2 on loopback 9092/8082 ; SELECT FILE_READ(…)
+      └─▶ Cobalt Conduit_5  FLAG{VELORIS-CAMPAIGN-36EF6B06A828DE7F}
+
+ [✗] Cobalt Conduit_1 — tier-1 portal 10.10.1.10: two-route Express stub,
+     80/tcp only, every operation 403 → flag slot unreachable in this instance
+```
+
 ## Flag ledger
 
 | Flag | Slot | Host / path |
