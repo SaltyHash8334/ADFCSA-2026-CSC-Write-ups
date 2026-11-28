@@ -9,7 +9,6 @@
 | **Target** | PCAP file (`file.pcap`) — 118 packets, HTTP on TCP/8000 |
 | **Flag** | `FLAG{27/11/2023}` |
 
-![Challenge brief](../assets/getimages.png)
 
 ## TL;DR
 
@@ -258,5 +257,4 @@ header outrank a remote server's clock.
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC challenge,
 which expired at the end of the event; transcripts are the ones captured during the solve. The
-challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal brief
-screenshot was captured from that board.*
+challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
