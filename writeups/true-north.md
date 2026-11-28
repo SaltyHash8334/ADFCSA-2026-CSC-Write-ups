@@ -9,7 +9,6 @@
 | **Target** | `10.4.123.107:2222` — SSH operations toolbox |
 | **Flags** | 5 flags — `FLAG{75d41a0dd19ab116acdbcf81f259d3f7504dddfb582e38625d15b9f4ae965566}`<br>`FLAG{n0rs3ll_p0rtal_4dm1n_a41f9c22}`<br>`FLAG{n0rs3ll_w3bp0rtal_rce_7e3b8d14}`<br>`FLAG{n0rs3ll_c1_h0st_3sc4pe_c6257df8}`<br>`FLAG{n0rs3ll_datadb_r00t_5c9a2f6b}` |
 
-![Challenge brief](../assets/true-north.png)
 
 ## TL;DR
 
@@ -219,4 +218,4 @@ Zone map                  OPS 10.10.10.0/24 -> DMZ 10.10.20.0/24 -> APP 10.10.30
 
 ---
 
-*Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance (10.4.123.107), which expired at the end of the event; transcripts are the ones captured during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal brief screenshot was captured from that board.*
+*Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance (10.4.123.107), which expired at the end of the event; transcripts are the ones captured during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
