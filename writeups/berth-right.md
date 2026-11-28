@@ -47,6 +47,22 @@ boundary of the buffer all had to be recovered from the wire by differential pro
 answers on the lab segment, and only one TCP port is open, so there was no second service or host to
 pivot to — the whole solve lives inside a single line protocol and its per-connection session struct.
 
+## Attack chain at a glance
+
+```text
+ [0] Line protocol   AUTH · ALLOC <n> · WRITE <hex> · GET · FREE · DEA · QUIT
+      │  3-byte dispatch (26^3 sweep proves the whole verb set)
+      ▼
+ [1] AUTH                     creates the per-connection session (never validates its argument)
+      ▼
+ [2] ALLOC 33                 obtains the 32-byte buffer + its adjacent auth byte
+      ▼
+ [3] WRITE 33 × 01           hex-decodes 33 bytes into data[32] → the 33rd byte lands on `authed`
+      ▼
+ [4] GET                      truthiness test passes → sealed provisioning secret
+      └─▶ FLAG{b2d5163828f0ab58e8bdcc9a5b9e15bd}
+```
+
 ## Reconnaissance
 
 1. Surface and banner.
