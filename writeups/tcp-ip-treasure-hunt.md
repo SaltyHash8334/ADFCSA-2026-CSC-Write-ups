@@ -9,7 +9,6 @@
 | **Target** | `10.4.110.153` (+ `10.4.123.107`) — two hosts in the `10.4.0.0/16` lab |
 | **Flag** | `FLAG{Apachehttpd2.4.62-OpenSSH7.6p1-OpenSSH8.9p1}` |
 
-![Challenge brief](../assets/tcp-ip-treasure-hunt.png)
 
 ## TL;DR
 
@@ -267,4 +266,4 @@ the flag rules simply encode what each rung of the ladder is supposed to produce
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (`10.4.110.153` / `10.4.123.107`), which expired at the end of the event; transcripts are the ones
 captured during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups
-board, and the portal brief screenshot was captured from that board.*
+board.*
