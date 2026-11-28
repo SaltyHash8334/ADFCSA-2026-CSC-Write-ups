@@ -9,7 +9,6 @@
 | **Target** | `windows vm` — Windows 10 Pro 22H2 (build 19045.3469), VDI via `prod.vdi.fifthdomain.pro` |
 | **Flag** | `FLAG{1337}` |
 
-![Challenge brief](../assets/restart-service-after.png)
 
 ## TL;DR
 
@@ -246,4 +245,4 @@ transport can be a bigger obstacle than the host itself.
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (`windows vm`, VDI via `prod.vdi.fifthdomain.pro`), which expired at the end of the event;
 transcripts are the ones captured during the solve. The challenge has since been re-published on
-the ADFCSA 2026 Write-Ups board, and the portal brief screenshot was captured from that board.*
+the ADFCSA 2026 Write-Ups board.*
