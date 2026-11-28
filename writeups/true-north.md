@@ -43,6 +43,33 @@ Norsell is the signing authority behind The Broadcaster's forged shipments. We w
 | DATA | `10.10.40.10:5432` | only from APP | `SECURITY DEFINER` SQLi → superuser → root cron → flag 4 |
 | MGMT | `10.10.50.10` id-dir, `10.10.50.20`, `10.10.50.30` | only from DATA | certd ECDSA nonce reuse → PART_A; hardened host → PART_B (via verifier oracle) |
 
+
+### Chain at a glance
+
+```text
+ [1] OPS   toolbox (10.10.10.0/24)    ssh operator@10.4.123.107:2222
+      │  egress allow-list: DMZ 10.10.20.0/24:443 only  →  one way in
+      ▼
+ [2] DMZ   dmz-web 10.10.20.10:443   Flask /reports/build?template=  →  SSTI ({{7*7}} = 49)
+      │  SECRET_KEY "norsell2024" → forged admin session cookie
+      ├─▶ TIDEWALL_1  FLAG{n0rs3ll_p0rtal_4dm1n_a41f9c22}
+      │  same SSTI as Jinja2 RCE  →  /opt/portal/flags/F2
+      ├─▶ TIDEWALL_2  FLAG{n0rs3ll_w3bp0rtal_rce_7e3b8d14}
+      │  dmz-web is dual-homed (10.10.30.20)
+      ▼
+ [3] APP   ci-api 10.10.30.10:8443   JWT RS256→HS256, HMAC key = PEM file bytes
+      │  /api/admin/build: artifact → shell=True  →  ci-runner
+      ├─▶ TIDEWALL_3  FLAG{n0rs3ll_c1_h0st_3sc4pe_c6257df8}   + Postgres DSN
+      ▼
+ [4] DATA  10.10.40.10:5432          SECURITY DEFINER: ORDER BY injection → ALTER ROLE … SUPERUSER
+      │  COPY … TO PROGRAM → postgres ; root cron /opt/db-backup/run_backup.sh
+      ├─▶ TIDEWALL_4  FLAG{n0rs3ll_datadb_r00t_5c9a2f6b}
+      ▼
+ [5] MGMT  id-dir 10.10.50.10        certd :9000 → ECDSA nonce reuse → forged LICENSE DUMP → PART_A
+          10.10.50.30 hardened        verify_objective.sh HMAC oracle → PART_B (2^32 sweep)
+      └─▶ TIDEWALL_5  FLAG{75d41a0dd19ab116acdbcf81f259d3f7504dddfb582e38625d15b9f4ae965566}
+```
+
 ## Flag ledger
 
 | Flag | Slot | Host / path |
