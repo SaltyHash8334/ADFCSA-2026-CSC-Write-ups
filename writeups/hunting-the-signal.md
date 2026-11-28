@@ -9,7 +9,6 @@
 | **Target** | `10.0.137.164:2222` — SSH (op-entry attack box) |
 | **Flags** | 4 flags — `FLAG{TG-CAMP-4B8E1F0A-7C2D-EXPORT-SIGN}`<br>`FLAG{84abfe52ae716913251015f8ac501557}`<br>`FLAG{e3128d02bcb4aa91524deb27891725cd}`<br>`FLAG{9924f4c09b67c625b747aab35aaae884}` |
 
-![Challenge brief](../assets/hunting-the-signal.png)
 
 ## TL;DR
 
@@ -246,4 +245,4 @@ sudo logrotate -> world-writable postrotate hook -> /root/vault_credentials.json
 
 ---
 
-*Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance (10.0.137.164), which expired at the end of the event; transcripts are the ones captured during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal brief screenshot was captured from that board.*
+*Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance (10.0.137.164), which expired at the end of the event; transcripts are the ones captured during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
