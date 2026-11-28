@@ -44,6 +44,24 @@ Three frames on one connection, no memory corruption.
 The binary is small enough to read in one pass, and the brief hands it over — so the correct method
 was static analysis first, black-box fuzzing never.
 
+## Attack chain at a glance
+
+```text
+ [0] Frame format   cmd(1) arg(1) len(2 BE) + payload ; replies mirror it
+      ▼
+ [1] cmd 0x02, len 0         dumps the 256-byte session buffer at 0x40c0 UNAUTHENTICATED
+      │  first 16 bytes = the getrandom() nonce that cmd 0x03 alone checks
+      ▼
+ [2] cmd 0x03                requires arg == nonce[0] and payload[0:16] == nonce
+      │  then memcpy up to 0x84 bytes over the berth table at 0x40e0
+      ▼
+ [3] dword at offset 0x40 = 0xFF     arms berth code 0xFF, compared BEFORE the 16-entry walk
+      │  that hidden branch strncpy's the secret from .bss:0x4040 and returns it
+      └─▶ FLAG{a3f1c9e07b42d85f6c1e9ab74d02f318}
+          (len > 0x84 trips __memcpy_chk and aborts the single-process daemon:
+           the cap is the exploit, not an overflow)
+```
+
 ## Reconnaissance
 
 1. Fingerprint the artefact.
