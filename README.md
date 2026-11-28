@@ -2,8 +2,8 @@
 
 **Competition:** ADF CSA Cyber Skills Challenge 2026 (CSC), run on the FifthDomain platform
 **Team:** SaltyHash8334
-**Challenges solved:** 38 — 31 individual challenges and 7 multi-flag mission chains across 15 missions
-**Flags recovered:** 70 `FLAG{...}` values across 38 entries (including every tier flag of the seven mission chains)
+**Challenges solved:** 39 — 31 individual challenges and 8 multi-flag mission chains across all 15 missions
+**Flags recovered:** 72 `FLAG{...}` values across 39 entries (including every tier flag of the eight mission chains)
 **Status:** every flag in this repository was accepted by the platform during the event
 
 ---
@@ -54,17 +54,17 @@ Missions split into two shapes:
 * **Multi-flag mission chains** (nine missions) — one lab estate, four to six flags, reached by
   pivoting through three to six hosts with a different trust boundary at every hop.
 
-Our solves concentrated on the harder end: 23 of the 38 entries are Expert or Proficient tier, and
-seven are full multi-flag mission chains (five to six flags each).
+Our solves concentrated on the harder end: 24 of the 39 entries are Expert or Proficient tier, and
+eight are multi-flag mission chains (two to six flags captured per chain).
 
 ---
 
 ## Index
 
 <!-- INDEX-START -->
-**Entries:** 38 · **Flags:** 70 · **Body words:** 64,952
+**Entries:** 39 · **Flags:** 72 · **Body words:** 67,172
 
-Categories: NX (13), BX (6), WX (6), CA (5), DX (2), TA (1), HA (1), AX (1), AD (1), VA (1), OX (1)
+Categories: NX (14), BX (6), WX (6), CA (5), DX (2), TA (1), HA (1), AX (1), AD (1), VA (1), OX (1)
 
 | # | Challenge | Mission | Category | Difficulty | Flag |
 |---|---|---|---|---|---|
@@ -99,13 +99,14 @@ Categories: NX (13), BX (6), WX (6), CA (5), DX (2), TA (1), HA (1), AX (1), AD 
 | 29 | [Unfathomable](writeups/unfathomable.md) | The Final Broadcast | Binary Exploitation (BX) | Expert · 340 pts | `FLAG{Vho5y6k77qCeMpPxrVkAotEyzgEGXTiE}` |
 | 30 | [Shadow Network](writeups/shadow-network.md) | Shadow Network | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 890 pts | 4 flags — `FLAG{VELORIS-CAMPAIGN-36EF6B06A828DE7F}` … `FLAG{VELORIS-MONITOR-3F8A6D2E9B0C4715}` |
 | 31 | [True North](writeups/true-north.md) | True North | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 1020 pts | 5 flags — `FLAG{75d41a0dd19ab116acdbcf81f259d3f7504dddfb582e38625d15b9f4ae965566}` … `FLAG{n0rs3ll_datadb_r00t_5c9a2f6b}` |
-| 32 | [Machine Breaker](writeups/machine-breaker.md) | Machine Breaker | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 1100 pts | 5 flags — `FLAG{7a3f8c1e2b9d4f6a8e5c2d1f3b7a9e4c}` … `FLAG{f0rg3d_th3_dec1s10n_3ngin3}` |
-| 33 | [Hunting the Signal](writeups/hunting-the-signal.md) | Hunting the Signal | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 890 pts | 4 flags — `FLAG{TG-CAMP-4B8E1F0A-7C2D-EXPORT-SIGN}` … `FLAG{9924f4c09b67c625b747aab35aaae884}` |
-| 34 | [Breakpoint](writeups/breakpoint.md) | Breakpoint | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 1100 pts | 6 flags — `FLAG{891de74b9da642098dcdc5a02cb7ace1}` … `FLAG{br0adcast_adm1ssion_k3y!}` |
-| 35 | [Human Advantage](writeups/human-advantage.md) | Human Advantage | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 1230 pts | 5 flags — `FLAG{ak9PL3Srk8t08pHIfbENreSFn0QOuhnP}` … `FLAG{CADUCEUS-HERALDS-SILVER-TONGUE}` |
-| 36 | [The Silence After](writeups/the-silence-after.md) | The Silence After | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 1440 pts | 6 flags — `FLAG{6c53d8b893a2cc1cb6d6049baeb2f65804c7f24311f84d79aa0cddb5981b85b6}` … `FLAG{4cf6cd2841832ba36a44fabe8d31172a}` |
-| 37 | [OpenPorts (Kelvin Harbour)](writeups/openports-kelvin-harbour.md) | Off-board task (original CSC delivery) | Web Exploitation (WX) | Proficient · 5 flags (off-board task) | 5 flags — `FLAG{KH_XXE_a3d92c7b1e4f60852c8907a5d3b1e920}` … `FLAG{KH_STRONGROOM_9b1c7d5f3e2a4068ac05b9e3d1f7a2c48b64d0e5f9a3c6b2d8e0f4a1c7b3d9e5}` |
-| 38 | [OpenPorts](writeups/openports-whiskerbrook.md) | Off-board task (original CSC delivery) | Web Exploitation (WX) | Novice · 1 flag (off-board task) | `FLAG{WB-VAULT-KEY-7734-HOUSEBLEND}` |
+| 32 | [Beneath the Surface](writeups/beneath-the-surface.md) | Beneath the Surface | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 2 of 6 flags (550 of 1,310 pts) | 2 flags — `FLAG{db1833f6136003fabae684e1fa6bca41}`, `FLAG{fa9ed5e57c60e86a5116675735aea928}` |
+| 33 | [Machine Breaker](writeups/machine-breaker.md) | Machine Breaker | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 1100 pts | 5 flags — `FLAG{7a3f8c1e2b9d4f6a8e5c2d1f3b7a9e4c}` … `FLAG{f0rg3d_th3_dec1s10n_3ngin3}` |
+| 34 | [Hunting the Signal](writeups/hunting-the-signal.md) | Hunting the Signal | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 890 pts | 4 flags — `FLAG{TG-CAMP-4B8E1F0A-7C2D-EXPORT-SIGN}` … `FLAG{9924f4c09b67c625b747aab35aaae884}` |
+| 35 | [Breakpoint](writeups/breakpoint.md) | Breakpoint | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 1100 pts | 6 flags — `FLAG{891de74b9da642098dcdc5a02cb7ace1}` … `FLAG{br0adcast_adm1ssion_k3y!}` |
+| 36 | [Human Advantage](writeups/human-advantage.md) | Human Advantage | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 1230 pts | 5 flags — `FLAG{ak9PL3Srk8t08pHIfbENreSFn0QOuhnP}` … `FLAG{CADUCEUS-HERALDS-SILVER-TONGUE}` |
+| 37 | [The Silence After](writeups/the-silence-after.md) | The Silence After | Network Exploitation (NX) — multi-tier pivot chain | Multi-tier mission · 1440 pts | 6 flags — `FLAG{6c53d8b893a2cc1cb6d6049baeb2f65804c7f24311f84d79aa0cddb5981b85b6}` … `FLAG{4cf6cd2841832ba36a44fabe8d31172a}` |
+| 38 | [OpenPorts (Kelvin Harbour)](writeups/openports-kelvin-harbour.md) | Off-board task (original CSC delivery) | Web Exploitation (WX) | Proficient · 5 flags (off-board task) | 5 flags — `FLAG{KH_XXE_a3d92c7b1e4f60852c8907a5d3b1e920}` … `FLAG{KH_STRONGROOM_9b1c7d5f3e2a4068ac05b9e3d1f7a2c48b64d0e5f9a3c6b2d8e0f4a1c7b3d9e5}` |
+| 39 | [OpenPorts](writeups/openports-whiskerbrook.md) | Off-board task (original CSC delivery) | Web Exploitation (WX) | Novice · 1 flag (off-board task) | `FLAG{WB-VAULT-KEY-7734-HOUSEBLEND}` |
 <!-- INDEX-END -->
 
 ---
