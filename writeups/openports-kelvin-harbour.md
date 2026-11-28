@@ -42,6 +42,29 @@ The brief is a multi-flag estate where the challenge name itself — "OpenPorts"
 discovery as the real puzzle, not the web payloads. Five serials are spread across three web flaws
 and two network pivots.
 
+## Attack chain at a glance
+
+```text
+ [1] XXE                      POST /api/manifests/upload reads
+      │  /etc/dispatch/manifest_signing_key.txt
+      ├─▶ S-P-01  FLAG{KH_XXE_a3d92c7b1e4f60852c8907a5d3b1e920}
+      ▼
+ [2] JWT alg:none              /api/admin/render accepts {"role":"admin"} with an empty signature
+      │  → SSTI → /opt/dispatch/flags/serial-02.txt
+      ├─▶ S-P-02  FLAG{KH_SSTI_5f8c2a1b9d3e7046af10b3c5e2d9f4a1}
+      ▼
+ [3] SSTI RCE                  read /proc/<pid>/environ of the sync worker → SYNC_WORKER_TOKEN
+      ├─▶ S-P-03  FLAG{KH_ENVIRON_7d4b8f1e3c5a9207bf80e2d1a6b5c9f3}
+      ▼
+ [4] Docker DNS + sweep        Redis 172.24.0.2:6379 → MONITOR/PSUBSCRIBE catches the catalogue's
+      │  Consul token every 30 s ; GET /v1/kv/strongroom/serial_04_flag
+      ├─▶ S-P-04  FLAG{KH_ROTATION_2c9d5f1a8b3e6074af102b5c9e7d4f31}
+      ▼
+ [5] SSH pivot                manifest-api → strongroom 172.25.0.3 as strongroom-op
+      │  /root/protected_value
+      └─▶ S-P-05  FLAG{KH_STRONGROOM_…}   (full value in the flag table)
+```
+
 ## Reconnaissance
 
 1. Port scan and landing page.
