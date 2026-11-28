@@ -9,6 +9,8 @@
 | **Target** | `10.6.245.216:7731` — Kesselmaas telemetry relay daemon |
 | **Flag** | `FLAG{a3f1c9e07b42d85f6c1e9ab74d02f318}` |
 
+**Print edition:** [`pdf/dead-reckoning.pdf`](../pdf/dead-reckoning.pdf)
+
 
 ## TL;DR
 
