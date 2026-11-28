@@ -9,7 +9,6 @@
 | **Target** | SSH `<access-ip>:2222` → toolbox `10.10.10.5`; estate `10.10.10.0/24 → 10.10.20.0/24 → 10.10.30.0/24` |
 | **Flags** | 2 flags — `FLAG{db1833f6136003fabae684e1fa6bca41}`<br>`FLAG{fa9ed5e57c60e86a5116675735aea928}` |
 
-![Challenge brief](../assets/beneath-the-surface.png)
 
 ## TL;DR
 
@@ -356,5 +355,4 @@ slot, so the two accepted slots are 550 of the mission's 1,310 points.
 (access IP `<access-ip>:2222` → toolbox `10.10.10.5`); instance IPs rotate per deployment, and the
 estate hostnames/addresses above are from `/etc/hosts` on the foothold. Two of six flags were
 recovered and accepted by the platform; the three blocked tiers are documented with the measurements
-that justified stopping, not with invented values. The brief screenshot was captured from the
-ADFCSA 2026 Write-Ups board.*
+that justified stopping, not with invented values.*
