@@ -9,7 +9,6 @@
 | **Target** | `10.5.54.205:9001` — notevault (16-slot menu heap daemon) |
 | **Flag** | `FLAG{a9f3c1e07d2b46f85c9a01e3d7b4f620}` |
 
-![Challenge brief](../assets/notes-to-self.png)
 
 ## TL;DR
 
@@ -318,5 +317,4 @@ script agree — it is not a decoy.
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (`10.5.54.205`), which expired at the end of the event; transcripts are the ones captured during the
-solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal
-brief screenshot was captured from that board.*
+solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
