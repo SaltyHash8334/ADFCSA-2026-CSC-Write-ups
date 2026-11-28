@@ -211,7 +211,7 @@ returning the identical string through separate connections — no transcription
   the first try.
 - **Operational resilience.** The lab instance moved mid-run (`10.3.101.102` → `10.3.164.151`); the
   tunnel handshake was healthy but every port was filtered, which is the signature of a stale instance
-  rather than a dead tunnel. Re-probing the operator's new access IP and re-running the same scripts —
+  rather than a dead tunnel. Re-probing the new access IP after a reset and re-running the same scripts —
   nothing is keyed to the old instance beyond ASLR — resumed the work unchanged.
 
 ## Traps and gotchas
