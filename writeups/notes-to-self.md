@@ -45,6 +45,23 @@ The binary and its *exact* running libc were both handed over, which made the wh
 deterministic: every offset we would need was computable offline, and only the single libc base had to
 be leaked at runtime.
 
+## Attack chain at a glance
+
+```text
+ [1] Menu heap daemon        16 slots of {ptr,size,inuse} at .bss:0x4040
+      │  Delete calls free() but never clears ptr or inuse  →  UAF read + write
+      ▼
+ [2] Unsorted-bin leak       guard / 0x430 / guard, free the middle, View it
+      │  → main_arena+0x60 (0x1ecbe0)  →  libc base
+      ▼
+ [3] tcache poison           0x50 bin needs TWO frees before tcache_get (2.31 count gate)
+      │  fd → __free_hook (0x1eee48)
+      ▼
+ [4] __free_hook = system    0x52290 ; then free a chunk holding "/bin/sh"
+      └─▶ uid 999 vault → cat /srv/vault/.bootstrap_secret
+          FLAG{a9f3c1e07d2b46f85c9a01e3d7b4f620}
+```
+
 ## Reconnaissance
 
 1. Identify the binary and its mitigations.
