@@ -46,6 +46,25 @@ gadgets for control flow. Nothing else was supplied — no binary, no libc offse
 itself — so every address had to be derived from a leak we built first, then checked against the
 handout before it was trusted.
 
+## Attack chain at a glance
+
+```text
+ [1] cmd 1 → __snprintf_chk(out,512,1,512,fmt)     format string, %n blocked by FORTIFY
+      │  arguments mirror the PREVIOUS frame's output buffer → data planted in frame N is
+      │  dereferenced in frame N+1  →  arbitrary read
+      ▼
+ [2] _r_debug → link_map → .dynamic / .strtab / PLT   → PIE base + imports (binary never provided)
+      ▼
+ [3] Canary at format slot 67     consume 1–66 with %hhx to stay under the 512-byte output cap
+      ▼
+ [4] cmd 2 → memcpy(stackbuf[256], malloc_payload, len)   overflow up to 65535 bytes
+      │  handler re-execs /proc/self/exe --handle and installs seccomp (kills execve/fork/clone)
+      ▼
+ [5] ld-linux 2.36 ROP           openat → read → write, scratch on the stack
+      └─▶ /flag.txt as uid 999 atlas
+          FLAG{c0ffee1234deadbeef5678cafef00dba}
+```
+
 ## Reconnaissance
 
 1. Fingerprint the surface.
