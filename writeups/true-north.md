@@ -61,11 +61,13 @@ Norsell is the signing authority behind The Broadcaster's forged shipments. We w
       │  /api/admin/build: artifact → shell=True  →  ci-runner
       ├─▶ TIDEWALL_3  FLAG{n0rs3ll_c1_h0st_3sc4pe_c6257df8}   + Postgres DSN
       ▼
- [4] DATA  10.10.40.10:5432          SECURITY DEFINER: ORDER BY injection → ALTER ROLE … SUPERUSER
+ [4] DATA  10.10.40.10:5432        SECURITY DEFINER: ORDER BY injection
+      │  → ALTER ROLE analytics_ro SUPERUSER
       │  COPY … TO PROGRAM → postgres ; root cron /opt/db-backup/run_backup.sh
       ├─▶ TIDEWALL_4  FLAG{n0rs3ll_datadb_r00t_5c9a2f6b}
       ▼
- [5] MGMT  id-dir 10.10.50.10        certd :9000 → ECDSA nonce reuse → forged LICENSE DUMP → PART_A
+ [5] MGMT  id-dir 10.10.50.10      certd :9000 → ECDSA nonce reuse →
+      │  forged LICENSE DUMP → PART_A
           10.10.50.30 hardened        verify_objective.sh HMAC oracle → PART_B (2^32 sweep)
       └─▶ TIDEWALL_5  FLAG{75d41a0dd19ab116acdbcf81f259d3f7504dddfb582e38625d15b9f4ae965566}
 ```
