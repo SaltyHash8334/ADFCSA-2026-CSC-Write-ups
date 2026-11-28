@@ -9,7 +9,6 @@
 | **Target** | `http://10.4.79.214:8080` — Werkzeug/3.1.9 Python/3.11.17 |
 | **Flag** | `FLAG{8271062be747980d6a80b631b6ad1cca}` |
 
-![Challenge brief](../assets/countersign.png)
 
 ## TL;DR
 
@@ -284,5 +283,4 @@ request per candidate, not a function of the secret's entropy.
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (`10.4.79.214:8080`), which expired at the end of the event; transcripts are the ones captured
-during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board,
-and the portal brief screenshot was captured from that board.*
+during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
