@@ -9,7 +9,6 @@
 | **Target** | `10.3.235.72:7911` — `HALCYON_TELEMETRY v2.3.1` licensing daemon |
 | **Flag** | `FLAG{c79756b0935d068bd3dd1d83b5e88fdd40710960342f4da3aba4d9ed0170a44a}` |
 
-![Challenge brief](../assets/licence-to-kill.png)
 
 ## TL;DR
 
@@ -330,5 +329,4 @@ length and the fd arithmetic.
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (`10.3.235.72`), which expired at the end of the event; transcripts are the ones captured during the
-solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal
-brief screenshot was captured from that board.*
+solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
