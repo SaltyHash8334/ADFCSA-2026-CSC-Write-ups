@@ -9,6 +9,8 @@
 | **Target** | `10.7.100.23:5000` — Flask/Werkzeug 2.0.1, Python 3.9.22 |
 | **Flag** | `FLAG{M41nfr4m3_Br34ch_1n_Pr0gr3ss}` |
 
+**Print edition:** [`pdf/legacy-service.pdf`](../pdf/legacy-service.pdf)
+
 
 ## TL;DR
 
