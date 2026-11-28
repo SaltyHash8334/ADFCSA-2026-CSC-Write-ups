@@ -9,6 +9,8 @@
 | **Target** | `attest-gw-01:8765` — Verdant Furrow attestation service (HTTP API) |
 | **Flag** | `FLAG{5175cbfcc3b1d5b264756cbe26c4b118fb6b15771769a17315f0126fe7a2adf1}` |
 
+**Print edition:** [`pdf/field-day.pdf`](../pdf/field-day.pdf)
+
 
 ## TL;DR
 
