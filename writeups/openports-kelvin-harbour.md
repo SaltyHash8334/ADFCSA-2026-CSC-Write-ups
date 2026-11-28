@@ -122,7 +122,7 @@ serial was in the one place the obvious tool cannot read.
 
 ## The breakthrough
 
-The challenge name was the hint. Once RCE landed, the puzzle stopped being about payloads and became
+The challenge name was the pointer. Once RCE landed, the puzzle stopped being about payloads and became
 about *what else answers on the Docker networks*. Docker's embedded DNS (`getent hosts`) plus an
 async sweep exposed the hidden tiers — and Redis, though empty of keys, was carrying the Consul token
 in transit. Watching traffic instead of attacking the store was the decisive turn. It is also a reminder that an empty data store is not an empty service:
