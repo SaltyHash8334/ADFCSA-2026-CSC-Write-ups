@@ -9,6 +9,8 @@
 | **Target** | `10.6.91.232:9042` — `BROKER/1.0` telemetry broker |
 | **Flag** | `FLAG{b2d5163828f0ab58e8bdcc9a5b9e15bd}` |
 
+**Print edition:** [`pdf/berth-right.pdf`](../pdf/berth-right.pdf)
+
 
 ## TL;DR
 
