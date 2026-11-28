@@ -9,7 +9,6 @@
 | **Target** | `10.5.151.186:443` — gunicorn (Saltmarch customer portal) |
 | **Flags** | 6 flags — `FLAG{891de74b9da642098dcdc5a02cb7ace1}`<br>`FLAG{br34kp01nt_br0adcast3r_f00th0ld}`<br>`FLAG{s3c0nd_0rd3r_br0adcast3r_r3l4y}`<br>`FLAG{j41lbr34k_br0adcast3r_bu1ld_ch41n}`<br>`FLAG{ld4p_b1nd_br0adcast3r_vault_k3y}`<br>`FLAG{br0adcast_adm1ssion_k3y!}` |
 
-![Challenge brief](../assets/breakpoint.png)
 
 ## TL;DR
 
@@ -259,4 +258,4 @@ vault-01  10.20.40.30                 admissiond :7443, sshd :22          admiss
 
 ---
 
-*Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance (10.5.151.186), which expired at the end of the event; transcripts are the ones captured during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal brief screenshot was captured from that board.*
+*Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance (10.5.151.186), which expired at the end of the event; transcripts are the ones captured during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
