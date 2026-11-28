@@ -9,6 +9,8 @@
 | **Target** | `10.3.235.72:7911` — `HALCYON_TELEMETRY v2.3.1` licensing daemon |
 | **Flag** | `FLAG{c79756b0935d068bd3dd1d83b5e88fdd40710960342f4da3aba4d9ed0170a44a}` |
 
+**Print edition:** [`pdf/licence-to-kill.pdf`](../pdf/licence-to-kill.pdf)
+
 
 ## TL;DR
 
