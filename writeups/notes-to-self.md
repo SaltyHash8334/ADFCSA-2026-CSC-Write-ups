@@ -9,6 +9,8 @@
 | **Target** | `10.5.54.205:9001` — notevault (16-slot menu heap daemon) |
 | **Flag** | `FLAG{a9f3c1e07d2b46f85c9a01e3d7b4f620}` |
 
+**Print edition:** [`pdf/notes-to-self.pdf`](../pdf/notes-to-self.pdf)
+
 
 ## TL;DR
 
