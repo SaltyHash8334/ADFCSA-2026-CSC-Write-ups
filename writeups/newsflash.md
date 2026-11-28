@@ -59,7 +59,8 @@ critical artefact was `init-wordpress.sh`, which seeds the admin and database cr
       ▼
  [4] Grader on TCP/4000        functionality: /, /media-manager/, media/list must stay 200
       │  exploitation: media/read|delete|upload unauthenticated must fail
-      │  patched: can_manage_media() + safe_media_path() realpath confinement + extension allow-list
+      │  patched: can_manage_media() + safe_media_path() realpath confinement
+      │  + a filename/extension allow-list on upload
       └─▶ [PASSED] Application is SECURE and functional!
           FLAG{6ed8245c60ec4abb4fd2bf0821d45165}
 ```
