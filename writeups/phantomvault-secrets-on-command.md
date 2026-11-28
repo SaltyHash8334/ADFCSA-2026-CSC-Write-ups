@@ -9,7 +9,6 @@
 | **Target** | `10.1.178.204:3000` (SPA), `:5003` (vault API), `:5004` (AI assistant) |
 | **Flag** | `FLAG{b09ee0c192f78984f3dbc37601c4547e62e6fd86b6966f122581ce5f37fcbf18}` |
 
-![Challenge brief](../assets/phantomvault-secrets-on-command.png)
 
 ## TL;DR
 
@@ -277,5 +276,4 @@ curl -s -X POST http://10.1.178.204:5004/chat -H 'Content-Type: application/json
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (10.1.178.204), which expired at the end of the event; transcripts are the ones captured during the
-solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal
-brief screenshot was captured from that board.*
+solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
