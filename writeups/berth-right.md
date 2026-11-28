@@ -198,7 +198,7 @@ is genuinely overwritten with a non-zero value.
   `ERR NOBUF`, `ERR BADHEX` each expose one internal field — session exists, authed set, buffer
   pointer, and a hex decoder. That is a malloc-style API wrapped around a per-connection struct.
 - **Confirm the state is per-connection, not global.** The broker serialises clients and a reconnect
-  starts clean, so the "session state across a connection" hint meant *within* one connection.
+  starts clean, so the brief's "session state across a connection" phrase meant *within* one connection.
 - **Close the easy doors with measurement, not intuition.** `GET` stayed `DENIED` for every plausible
   authorisation story: `AUTH` first, `AUTH`+`DEA` (deactivated), buffers in every state, exact fills,
   frees, source ports 1883/9042/9043/9093, and ~350 candidate `GET` keys and `AUTH` roles. Long `AUTH`
