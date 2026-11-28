@@ -9,7 +9,6 @@
 | **Target** | `10.1.158.90` — web checker `:5000`, SSH relay `:22` |
 | **Flag** | `FLAG{re1nv3nt10n_helps_learn1ng}` |
 
-![Challenge brief](../assets/reinventing-wheels-for-a-ship.png)
 
 ## TL;DR
 
@@ -256,5 +255,4 @@ browser-style headers, once without). Format matches `FLAG{y0ur_f14g_her3}`, and
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (`10.1.158.90`), which expired at the end of the event; transcripts are the ones captured during the
-solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal
-brief screenshot was captured from that board.*
+solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
