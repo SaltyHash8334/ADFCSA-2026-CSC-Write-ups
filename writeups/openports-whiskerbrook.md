@@ -9,6 +9,8 @@
 | **Target** | `10.0.233.75:5000` — Werkzeug/3.1.8 Python/3.11.16 (Flask member portal) |
 | **Flag** | `FLAG{WB-VAULT-KEY-7734-HOUSEBLEND}` |
 
+**Print edition:** [`pdf/openports-whiskerbrook.pdf`](../pdf/openports-whiskerbrook.pdf)
+
 ## TL;DR
 
 Whiskerbrook Rewards is a Flask member portal for a fictional cat-food loyalty programme. The guest
