@@ -9,7 +9,6 @@
 | **Target** | n/a — text-only cryptanalysis (no lab target) |
 | **Flag** | `FLAG{hamilton}` |
 
-![Challenge brief](../assets/spin-me-right-round-like-a-rotor.png)
 
 ## TL;DR
 
@@ -240,5 +239,4 @@ Plugboard: BQ CR DI EJ KW MT OS PX UZ GH
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC challenge,
 which expired at the end of the event; transcripts are the ones captured during the solve. The
-challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal brief
-screenshot was captured from that board.*
+challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
