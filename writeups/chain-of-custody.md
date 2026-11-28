@@ -48,6 +48,25 @@ line-framed service has no banner and answers `ERROR unknown command` to anythin
 recognise, so protocol discovery was a matter of reading the manual's exact vocabulary rather than
 fuzzing blindly.
 
+## Attack chain at a glance
+
+```text
+ [1] sign-diagnostic <msg> fd    one normal + one faulty raw-RSA signature over SHA256(msg)
+      │  Bellcore: gcd(sig_ok^e − m, sig_fault^e − m) = p  →  factor the 2048-bit modulus
+      ▼
+ [2] Recovered RSA key           unwraps a 256-byte RSA-OAEP-SHA256 blob in
+      │  sealed_attestation_log.bin
+      ▼
+ [3] GCM container               AAD = magic15 · nonce(16) · tag(16) · ct
+      │  → 70 P-256 ECDSA signatures, no r repeats, but k < 2^248
+      ▼
+ [4] HNP lattice (dim 72)        recovers d_A ; verify d·G == Q
+      ▼
+ [5] HKDF-SHA256                 IKM = d_A · salt "CX7-CUSTODY" · info "custody-seal-key-v1"
+      └─▶ custody_seal.bin (AAD magic16 · nonce · tag · ct)
+          FLAG{cx7_crt_fault_lll_0a46584d08f800f3}
+```
+
 ## Reconnaissance
 
 1. Probe the verbs documented in the manual.
