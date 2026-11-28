@@ -9,6 +9,8 @@
 | **Target** | `10.3.57.212:8080` — NordkapPortal/6.4 (builder `release-control` 4.1.7) |
 | **Flag** | `FLAG{a3f9c1e07d4b26885f0ac1de93427b61}` |
 
+**Print edition:** [`pdf/cold-feet.pdf`](../pdf/cold-feet.pdf)
+
 
 ## TL;DR
 
