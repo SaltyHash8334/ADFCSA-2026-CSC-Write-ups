@@ -9,7 +9,6 @@
 | **Target** | `10.6.17.157:22022` — SSH operator workstation |
 | **Flags** | 4 flags — `FLAG{VELORIS-CAMPAIGN-36EF6B06A828DE7F}`<br>`FLAG{Lyra-Root-07032c195469}`<br>`FLAG{VELORIS-PIPELINE-B4E2F09A7C1D3856}`<br>`FLAG{VELORIS-MONITOR-3F8A6D2E9B0C4715}` |
 
-![Challenge brief](../assets/shadow-network.png)
 
 ## TL;DR
 
@@ -206,4 +205,4 @@ H2 FILE_READ('/opt/vault/campaign_identifier.txt') -> campaign identifier
 
 ---
 
-*Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance (10.6.17.157), which expired at the end of the event; transcripts are the ones captured during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal brief screenshot was captured from that board.*
+*Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance (10.6.17.157), which expired at the end of the event; transcripts are the ones captured during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
