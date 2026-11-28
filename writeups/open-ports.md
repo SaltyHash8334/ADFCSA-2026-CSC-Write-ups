@@ -9,6 +9,8 @@
 | **Target** | `10.7.156.46` — single host; `21/tcp`, `22/tcp`, `80/tcp`, `9876/tcp` open |
 | **Flag** | `FLAG{4}` |
 
+**Print edition:** [`pdf/open-ports.pdf`](../pdf/open-ports.pdf)
+
 
 ## TL;DR
 
