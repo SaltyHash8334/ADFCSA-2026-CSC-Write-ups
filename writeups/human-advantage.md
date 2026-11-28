@@ -9,6 +9,8 @@
 | **Target** | `10.2.5.24:2222` — SSH operations toolbox |
 | **Flags** | 5 flags — `FLAG{ak9PL3Srk8t08pHIfbENreSFn0QOuhnP}`<br>`FLAG{mrd_svc_pmEM98gG3rMx4piSwxaj0ibw3IvYWLTMmbFWpvGO}`<br>`FLAG{CADUCEUS-TWIN-SERPENTS-UNCOILED}`<br>`FLAG{70be6e5067cfb89ba4cfa3ca65739731ed17bb8e}`<br>`FLAG{CADUCEUS-HERALDS-SILVER-TONGUE}` |
 
+**Print edition:** [`pdf/human-advantage.pdf`](../pdf/human-advantage.pdf)
+
 
 ## TL;DR
 
