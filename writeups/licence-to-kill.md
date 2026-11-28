@@ -50,6 +50,25 @@ PIE: No PIE (0x400000) | SHSTK: Enabled | IBT: Enabled
 No PIE is the gift: every binary gadget and the global `.bss` buffer are at fixed addresses, so only
 the canary and the libc base need leaking.
 
+## Attack chain at a glance
+
+```text
+ [0] 1-byte command dispatch   0x01 DeviceLabel · 0x02 LicenseReq · 0x03 Status · 0x04 Close
+      ▼
+ [1] 0x01 → dprintf() with the client's label      format string (%n filtered, %p/%N$lx work)
+      │  %24$lx = canary   ·   %42$lx = __libc_start_main+0x2724a → libc base
+      ▼
+ [2] 0x02 → memcpy up to 2047 bytes into a 128-byte stack buffer, 136 below the canary
+      │  no PIE → binary gadgets (pop rdi / pop rsi; pop r15) + libc pop rdx
+      ▼
+ [3] Chain                      open("/opt/appliance/secrets/license.key")
+      │                          → read(fd 3) → write(fd 4) → exit
+      │  two quirks: the child CLOSES the listener so open() = fd 3; the handler returns only on
+      │  recv() <= 0, so the client must SHUT_WR and keep reading
+      └─▶ license.key
+          FLAG{c79756b0935d068bd3dd1d83b5e88fdd40710960342f4da3aba4d9ed0170a44a}
+```
+
 ## Reconnaissance
 
 1. Grab the banner and command surface.
