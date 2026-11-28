@@ -9,7 +9,6 @@
 | **Target** | `10.2.105.46:8080` — Helix BMS (Node/Express retro-SCADA console) |
 | **Flag** | `FLAG{helix_bms_csw22_prototype_pollution_rce_9f4c2a}` |
 
-![Challenge brief](../assets/lights-out.png)
 
 ## TL;DR
 
@@ -312,5 +311,4 @@ curl -s -X POST http://10.2.105.46:8080/api/diagnostics/run -b cookies.txt \
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (10.2.105.46), which expired at the end of the event; transcripts are the ones captured during the
-solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal
-brief screenshot was captured from that board.*
+solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
