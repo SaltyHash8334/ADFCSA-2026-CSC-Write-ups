@@ -9,7 +9,6 @@
 | **Target** | `10.2.254.170` — OpenSSH on :8000, decoy waitress on :80 |
 | **Flag** | `FLAG{4r9hH.._wH0_P01S0n3D_7H3_w3LL!?}` |
 
-![Challenge brief](../assets/hcn-part-1.png)
 
 ## TL;DR
 
@@ -274,5 +273,4 @@ tshark -r /tmp/mitm.pcap -Y 'http.file_data' -T fields -e tcp.stream -e http.req
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (`10.2.254.170`), which expired at the end of the event; transcripts are the ones captured during the
-solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal
-brief screenshot was captured from that board.*
+solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
