@@ -9,6 +9,8 @@
 | **Target** | PCAP file (`file.pcap`) — 118 packets, HTTP on TCP/8000 |
 | **Flag** | `FLAG{27/11/2023}` |
 
+**Print edition:** [`pdf/getimages.pdf`](../pdf/getimages.pdf)
+
 
 ## TL;DR
 
