@@ -9,7 +9,6 @@
 | **Target** | `10.6.91.232:9042` — `BROKER/1.0` telemetry broker |
 | **Flag** | `FLAG{b2d5163828f0ab58e8bdcc9a5b9e15bd}` |
 
-![Challenge brief](../assets/berth-right.png)
 
 ## TL;DR
 
@@ -255,5 +254,4 @@ struct session {
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (`10.6.91.232`), which expired at the end of the event; transcripts are the ones captured during the
-solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal
-brief screenshot was captured from that board.*
+solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
