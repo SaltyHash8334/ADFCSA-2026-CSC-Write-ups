@@ -9,6 +9,8 @@
 | **Target** | `10.2.254.170` — OpenSSH on :8000, decoy waitress on :80 |
 | **Flag** | `FLAG{4r9hH.._wH0_P01S0n3D_7H3_w3LL!?}` |
 
+**Print edition:** [`pdf/hcn-part-1.pdf`](../pdf/hcn-part-1.pdf)
+
 
 ## TL;DR
 
