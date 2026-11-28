@@ -9,7 +9,6 @@
 | **Target** | `10.1.207.183:443` — SentinelGate (Werkzeug/3.1.9, Python 3.11.18) |
 | **Flag** | `FLAG{f99b2a33a136c8901cc2367d2dec82eaee690abb762586cb93672e0aed91d854}` |
 
-![Challenge brief](../assets/gatecrasher.png)
 
 ## TL;DR
 
@@ -270,5 +269,4 @@ sshpass -p 'Oper@t10ns2024' ssh opsadmin@172.21.0.20 'cat /srv/campaign/master.i
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (10.1.207.183), which expired at the end of the event; transcripts are the ones captured during the
-solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal
-brief screenshot was captured from that board.*
+solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
