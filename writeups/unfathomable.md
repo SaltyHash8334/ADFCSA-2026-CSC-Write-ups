@@ -67,7 +67,7 @@ $ nc 10.0.54.237 9700
 
 2. Decode the seccomp filter from `install_seccomp_filter()`: allowed are `read, write, open, close,
 mmap, mprotect, munmap, brk, exit_group, openat`; **killed** are `execve` (59) and `execveat` (322)
-via `SECCOMP_RET_KILL`. That is a strong hint about the intended ending: the token must be read with
+via `SECCOMP_RET_KILL`. That is a strong signal about the intended ending: the token must be read with
 `open`/`read`/`write`, not a shell.
 
 3. The service is started by `/usr/local/bin/run_vault.sh`, which loads the binary through the bundled
