@@ -9,7 +9,6 @@
 | **Target** | `10.6.65.174:5000` — Werkzeug/3.1.3 (Python 3.9.25), MariaDB backend |
 | **Flag** | `FLAG{S4n1t1z3_4ll_But_50uRc3_H45_W4y_In}` |
 
-![Challenge brief](../assets/burn-the-waf.png)
 
 ## TL;DR
 
@@ -298,5 +297,4 @@ payload = "nope'OR extractvalue(1,concat(0x7e,SUBSTR((SELECT flag FROM flags LIM
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (10.6.65.174), which expired at the end of the event; transcripts are the ones captured during the
-solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal
-brief screenshot was captured from that board.*
+solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
