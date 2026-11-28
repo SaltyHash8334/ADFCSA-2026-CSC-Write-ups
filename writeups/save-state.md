@@ -9,7 +9,6 @@
 | **Target** | `10.0.149.165:8080` — StateVault (PHP 8.2.34, nginx → PHP-FPM) |
 | **Flag** | `FLAG{74db14d69a32f790c2f3c93e9b2b30a7}` |
 
-![Challenge brief](../assets/save-state.png)
 
 ## TL;DR
 
@@ -285,5 +284,4 @@ token  = b64url(P + sha256_padding(32+len(P)) + append) + "." + sha256_extend(S,
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (10.0.149.165), which expired at the end of the event; transcripts are the ones captured during the
-solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal
-brief screenshot was captured from that board.*
+solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
