@@ -9,6 +9,8 @@
 | **Target** | `10.6.65.174:5000` — Werkzeug/3.1.3 (Python 3.9.25), MariaDB backend |
 | **Flag** | `FLAG{S4n1t1z3_4ll_But_50uRc3_H45_W4y_In}` |
 
+**Print edition:** [`pdf/burn-the-waf.pdf`](../pdf/burn-the-waf.pdf)
+
 
 ## TL;DR
 
