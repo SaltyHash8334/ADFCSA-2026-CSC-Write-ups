@@ -45,7 +45,7 @@ credentials, and the master recovery identifier is read from the internal manage
 
 The brief frames this as an outside-in multi-hop: force the gateway, then reach an internal
 management host that is not routable from our position. No credentials, no intelligence pack, and a
-self-contained environment with no outbound internet. The name "SentinelGate" is itself a hint: it
+self-contained environment with no outbound internet. The name "SentinelGate" is itself a pointer: it
 is a Pulse Secure VPN-gateway look-alike, so we expected `/dana-*` routes and a login wall. The open
 question the brief leaves is whether someone starting with nothing but the public address can cross
 from the gateway's DMZ network into the management network behind it.
