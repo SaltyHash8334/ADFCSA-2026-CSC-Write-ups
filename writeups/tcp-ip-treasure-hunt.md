@@ -9,6 +9,8 @@
 | **Target** | `10.4.110.153` (+ `10.4.123.107`) — two hosts in the `10.4.0.0/16` lab |
 | **Flag** | `FLAG{Apachehttpd2.4.62-OpenSSH7.6p1-OpenSSH8.9p1}` |
 
+**Print edition:** [`pdf/tcp-ip-treasure-hunt.pdf`](../pdf/tcp-ip-treasure-hunt.pdf)
+
 
 ## TL;DR
 
