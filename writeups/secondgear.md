@@ -46,6 +46,22 @@ address, so the whole challenge was observation and correlation before any explo
 "smuggling" in the flag itself turned out to describe the actual mechanism — a credential carried
 out of the "internal" network in a response header — but we only understood that after the fact.
 
+## Attack chain at a glance
+
+```text
+ [1] GET /admin  →  403             nginx vhost "external"; /login also 403
+      │  tripping the limiter returns 429 with  X-Backend: internal-api.local
+      ▼
+ [2] Host: internal-api.local       a SECOND vhost on the same listener; /login now answers
+      │  POST /login username=admin&password=admin → 200
+      ▼
+ [3] Response is an inversion    Set-Cookie + X-Session-Token
+      │  + Authorization: Basic <admin:admin> — validated, then echoed back
+      ▼
+ [4] Replay the Basic header        GET /admin with Host: internal-api.local + -u admin:admin
+      └─▶ FLAG{SMUGGLING_Sm0947fh48D}
+```
+
 ## Reconnaissance
 
 1. Port scan.
