@@ -9,7 +9,6 @@
 | **Target** | `10.5.38.86:8080` — nginx 1.15.12 fronting Werkzeug/3.0.3 (Python 3.11.17) |
 | **Flag** | `FLAG{SMUGGLING_Sm0947fh48D}` |
 
-![Challenge brief](../assets/secondgear.png)
 
 ## TL;DR
 
@@ -258,5 +257,4 @@ curl -s -H "Host: internal-api.local" -H "Authorization: $AUTH" http://10.5.38.8
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (10.5.38.86), which expired at the end of the event; transcripts are the ones captured during the
-solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal
-brief screenshot was captured from that board.*
+solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
