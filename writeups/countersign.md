@@ -209,7 +209,7 @@ time.
 
 - **The primitive was the tell.** `sha256(secret ‖ message)` as an authenticator is forgeable by
   length extension even when the server percent-decodes the payload before hashing. The only
-  secret required is the seed *length*, and a redacted `_secret_len` is a direct hint to
+  secret required is the seed *length*, and a redacted `_secret_len` is a direct pointer to
   brute-force it.
 - **Two parsing bugs compounded the crypto bug.** `parse_qs` keeping the *last* duplicate key
   turned the appended `op=` into an escalation; the hash-then-parse mismatch (decode before
