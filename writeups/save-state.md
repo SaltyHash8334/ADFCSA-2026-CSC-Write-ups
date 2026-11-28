@@ -9,6 +9,8 @@
 | **Target** | `10.0.149.165:8080` — StateVault (PHP 8.2.34, nginx → PHP-FPM) |
 | **Flag** | `FLAG{74db14d69a32f790c2f3c93e9b2b30a7}` |
 
+**Print edition:** [`pdf/save-state.pdf`](../pdf/save-state.pdf)
+
 
 ## TL;DR
 
