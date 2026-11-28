@@ -62,7 +62,7 @@ eight are multi-flag mission chains (two to six flags captured per chain).
 ## Index
 
 <!-- INDEX-START -->
-**Entries:** 39 · **Flags:** 72 · **Body words:** 67,195
+**Entries:** 39 · **Flags:** 72 · **Body words:** 66,752
 
 Categories: NX (14), BX (6), WX (6), CA (5), DX (2), TA (1), HA (1), AX (1), AD (1), VA (1), OX (1)
 
@@ -157,8 +157,7 @@ appendices rather than described.
 * Every command, banner, address and error string shown is from the engagement notes. Where a value
   is no longer recoverable we say so instead of reconstructing it plausibly.
 * Lab instances expire. The IPs in these write-ups belong to the original event instances and no
-  longer answer; the challenges were later re-published on a *Write-Ups* board, and the brief
-  screenshots in `assets/` were captured from that board.
+  longer answer; the challenges were later re-published on a *Write-Ups* board.
 * Where an instance shipped a defect that made a flag unreachable (two mission chains in this set),
   the write-up says so and does not invent a value.
 * Flags are reproduced exactly as accepted by the platform, including case and punctuation.
@@ -168,6 +167,6 @@ appendices rather than described.
 ```
 README.md                    this index
 writeups/<slug>.md           one write-up per challenge
-assets/<slug>.png            portal brief screenshot for that challenge
-assets/evidence/             terminal captures and extracted artefacts
+assets/                      the few artefacts worth shipping (console capture,
+                             scan transcripts)
 ```
