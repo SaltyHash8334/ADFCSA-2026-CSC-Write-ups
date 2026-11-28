@@ -9,6 +9,8 @@
 | **Target** | `10.1.178.204:3000` (SPA), `:5003` (vault API), `:5004` (AI assistant) |
 | **Flag** | `FLAG{b09ee0c192f78984f3dbc37601c4547e62e6fd86b6966f122581ce5f37fcbf18}` |
 
+**Print edition:** [`pdf/phantomvault-secrets-on-command.pdf`](../pdf/phantomvault-secrets-on-command.pdf)
+
 
 ## TL;DR
 
