@@ -9,6 +9,8 @@
 | **Target** | `10.3.164.151:9000` — `ATLASD v1.0` |
 | **Flag** | `FLAG{c0ffee1234deadbeef5678cafef00dba}` |
 
+**Print edition:** [`pdf/atlas-tasking.pdf`](../pdf/atlas-tasking.pdf)
+
 
 ## TL;DR
 
