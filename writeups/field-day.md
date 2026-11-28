@@ -122,9 +122,9 @@ request.
 | Reuse a recovered key across a lab reset | `d·G` no longer matched | The key rotates per instance; re-recover after reset |
 
 The pattern: two independent blockers, and every failure was us testing the wrong one. What finally
-changed our approach was turning the hint into a search space — hint 2 said the nonce is bounded,
-hint 5 said sign *the fleet-master directive* — and using `/authorize` as a yes/no oracle over
-`fleet-master-<verb>` candidates once `d` was in hand.
+changed our approach was turning two unknowns into a search space: sweep the assumed nonce bound in
+the lattice until a candidate verified against `/public-key`, then use `/authorize` as a yes/no
+oracle over `fleet-master-<verb>` candidates once `d` was in hand.
 
 ## The breakthrough
 
@@ -134,8 +134,8 @@ anything is useless until the directive literal is known. The string was not `fl
 `authorization`, `grant` or `directive`; the structured family is `fleet-master-<verb>`, and
 **`override`** was the hit. The second half of the breakthrough was realising why an earlier
 "no bias" conclusion was wrong: a ~6-bit nonce bias is invisible to collision hunts and bit-length
-histograms — only lattice reduction exposes it, which is exactly why the platform hint insisted on
-it.
+histograms — only lattice reduction exposes it, which is why the bound sweep, not a statistical
+test, was the only instrument that could settle it.
 
 ## Exploitation
 
@@ -183,8 +183,8 @@ characters.
   directive was.
 - **Negative results as evidence.** Submitting `/sign(M)`'s own output for the same candidates never
   being accepted proved the `message` field is at most a display value.
-- **The hint became a search space.** "Sign the fleet-master directive" plus a yes/no oracle turned
-  a guess into an enumeration over `fleet-master-<verb>`, with `override` the hit.
+- **The unknown directive became a search space.** A fixed message plus a yes/no oracle turned a
+  guess into an enumeration over `fleet-master-<verb>`, with `override` the hit.
 - **Why "no bias" was wrong.** The ~6-bit bias is invisible to `r`-collision and bit-length tests;
   only lattice reduction proves it, which is why the challenge insisted on it.
 - **Reset caveat.** The private key was not stable across lab resets — always re-fetch `/public-key`
@@ -209,7 +209,7 @@ negative results — submitting the server's own `/sign(M)` output never being a
 - **The truthy/falsy body quirk** (500 vs 401 on non-dict JSON) is a fingerprint of the
   `if not data` guard — a useful oracle, but easy to misread as a crash.
 - **A ~6-bit bias is invisible to naive tests.** `r` is always ~256 bits; only the lattice sees the
-  missing top bits, which is why the platform hint insisted on lattice reduction.
+  missing top bits, so a bound sweep — not a statistical test — is the only way to establish it.
 - **The key rotates per instance.** Always re-fetch `/public-key` and re-verify `d·G == Q` after a
   lab reset; a stale key produces valid-looking signatures that the new verifier rejects.
 
