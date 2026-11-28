@@ -63,7 +63,8 @@ The binary ships with DWARF, so the `record_t` layout (`name[32]`, `data` at `0x
  [3] tcache poison 0x50        Create returns a chunk overlapping a stale record_t
       │  fake {name[32], data, capacity, length, active=1}  →  arbitrary read/write
       ▼
- [4] PIE base                  __environ (libc+0x222200) → saved return of do_edit (low bits 0xecd)
+ [4] PIE base                  __environ (libc+0x222200) → saved return of
+      │  do_edit (low bits 0xecd) → PIE base, then a leave;ret pivot
       │  leave;ret pivot → ROP chain out of the top chunk
       ▼
  [5] seccomp                   openat/read/write only (execve = KILL)
