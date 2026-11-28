@@ -13,8 +13,8 @@
 
 ## TL;DR
 
-A text-only challenge hands over an eight-letter Enigma intercept, `ghbzd ney`, and a hint that the
-secret is "in how the machine is configured". The message decrypts on the **out-of-the-box
+A text-only challenge hands over an eight-letter Enigma intercept, `ghbzd ney`, and a closing line from the brief
+that the secret is "in how the machine is configured". The message decrypts on the **out-of-the-box
 configuration of cryptii's online Enigma simulator** — an Enigma M3 with reflector B, rotors
 VI‑I‑III, rings AAA, positions A/Q/L, and a ten-pair plugboard (`BQ CR DI EJ KW MT OS PX UZ GH`) —
 to **HAMILTON**. The trap is that most solvers assume an empty plugboard; the default plugboard is
@@ -41,7 +41,7 @@ the missing piece. The recovered word is `hamilton`, so the flag is `FLAG{hamilt
 
 The challenge is pure cryptanalysis: an eight-letter ciphertext and a pop-culture wink ("my mind is
 an enigma", the Patrick Star/SpongeBob *inner machinations of my mind* meme). The title and the
-wording point unambiguously at a rotor machine, and the explicit hint — "the secret isn't in the
+wording point unambiguously at a rotor machine, and the brief's explicit statement — "the secret isn't in the
 message itself, but in how the machine is configured" — says the key is the *configuration*, not the
 message content. With only eight letters there is no statistical attack; the key has to be found by
 recognising where the configuration came from.
@@ -82,7 +82,7 @@ hit is not verification, but it took discipline to treat it as noise.
 
 ### Hypothesis 2 — the plugboard is part of the configuration
 
-The hint said the secret is in the configuration, and the plugboard is the one configuration
+The brief said the secret is in the configuration, and the plugboard is the one configuration
 component the brute-force had dropped. Adding cryptii's default plugboard and defaults turns
 `GHBZDNEY` into `HAMILTON` exactly, and re-encrypting `HAMILTON` returns `GHBZDNEY` — a clean
 round trip.
@@ -111,10 +111,10 @@ which in turn pointed at the simulator itself as the source of the configuration
 |---|---|---|
 | Exhaustive M3 search, empty plugboard | No meaningful plaintext | The author's key is outside the empty-plugboard space |
 | Trust the `MINDISAN` coincidence | Platform rejected it | A thematic-looking hit is not verification |
-| Assume the plugboard is irrelevant | Missed the key entirely | The plugboard *is* the "configuration" the hint names |
+| Assume the plugboard is irrelevant | Missed the key entirely | The plugboard *is* the "configuration" the brief names |
 | Statistical attack on 8 letters | Impossible | The key must come from the configuration, not the text |
 
-The pattern: the failures all stemmed from dropping the plugboard, which the hint was quietly
+The pattern: the failures all stemmed from dropping the plugboard, which the brief had been quietly
 pointing at the whole time. What finally changed our approach was testing the tool's *defaults*
 rather than the cipher's full space — the easiest configuration to overlook is the one the
 simulator preloads.
