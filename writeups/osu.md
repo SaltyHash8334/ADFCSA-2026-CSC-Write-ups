@@ -9,7 +9,6 @@
 | **Target** | `10.5.128.157:2222` — Debian 12 container, SSH forced-menu |
 | **Flag** | `FLAG{0s_3xpl0itat1on_P@th_FTW}` |
 
-![Challenge brief](../assets/osu.png)
 
 ## TL;DR
 
@@ -274,5 +273,4 @@ the flag lived in `/root`.
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (`10.5.128.157`), which expired at the end of the event; transcripts are the ones captured during the
-solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal
-brief screenshot was captured from that board.*
+solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
