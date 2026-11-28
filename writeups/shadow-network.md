@@ -9,6 +9,8 @@
 | **Target** | `10.6.17.157:22022` — SSH operator workstation |
 | **Flags** | 4 flags — `FLAG{VELORIS-CAMPAIGN-36EF6B06A828DE7F}`<br>`FLAG{Lyra-Root-07032c195469}`<br>`FLAG{VELORIS-PIPELINE-B4E2F09A7C1D3856}`<br>`FLAG{VELORIS-MONITOR-3F8A6D2E9B0C4715}` |
 
+**Print edition:** [`pdf/shadow-network.pdf`](../pdf/shadow-network.pdf)
+
 
 ## TL;DR
 
