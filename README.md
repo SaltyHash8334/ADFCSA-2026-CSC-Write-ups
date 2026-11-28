@@ -62,7 +62,7 @@ eight are multi-flag mission chains (two to six flags captured per chain).
 ## Index
 
 <!-- INDEX-START -->
-**Entries:** 39 · **Flags:** 72 · **Body words:** 67,172
+**Entries:** 39 · **Flags:** 72 · **Body words:** 67,195
 
 Categories: NX (14), BX (6), WX (6), CA (5), DX (2), TA (1), HA (1), AX (1), AD (1), VA (1), OX (1)
 
