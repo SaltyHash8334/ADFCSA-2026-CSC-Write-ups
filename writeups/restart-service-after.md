@@ -9,6 +9,8 @@
 | **Target** | `windows vm` — Windows 10 Pro 22H2 (build 19045.3469), VDI via `prod.vdi.fifthdomain.pro` |
 | **Flag** | `FLAG{1337}` |
 
+**Print edition:** [`pdf/restart-service-after.pdf`](../pdf/restart-service-after.pdf)
+
 
 ## TL;DR
 
