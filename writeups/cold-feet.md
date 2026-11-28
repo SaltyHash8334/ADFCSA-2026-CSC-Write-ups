@@ -50,6 +50,28 @@ was the capability. The portal also speaks a self-describing capability format o
 unusual — most services do not advertise their own MAC key length, and the ones that do are usually
 teaching you exactly how to break them.
 
+## Attack chain at a glance
+
+```text
+ [1] GET /api/v1/session            guest capability: payload + seal
+      │  seal = sha256(key ‖ payload), key advertised as seal_key_bytes: 32
+      ▼
+ [2] Length extension               append "&tier=operator"
+      │  must travel as a QUERY PARAMETER (?session=…) — the header path hashes ASCII literally
+      ▼
+ [3] Operator console               /api/v1/console?session=<forged>
+      │  names release-control:9000 /ingest as the hidden pipeline
+      ▼
+ [4] SSRF parser differential       the allow-list reads the authority before the FIRST "@",
+      │  urllib resolves userinfo at the LAST "@"  →  the host fetched is release-control:9000
+      │  (the payload rides in the import body, so its separators never reach a query string)
+      ▼
+ [5] Builder verifies the same prefix MAC, then pickle.loads the base64 stream
+      │  __reduce__ → eval → root
+      └─▶ /opt/control/private/objective.txt
+          FLAG{a3f9c1e07d4b26885f0ac1de93427b61}
+```
+
 ## Reconnaissance
 
 1. Enumerate the surface.
