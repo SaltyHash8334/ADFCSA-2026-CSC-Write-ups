@@ -52,6 +52,26 @@ Symbols: present  (.debug_info, function names: do_create, do_edit, do_view, do_
 The binary ships with DWARF, so the `record_t` layout (`name[32]`, `data` at `0x20`, `capacity` `0x28`,
 `length` `0x30`, `active` `0x38`) was available without guessing.
 
+## Attack chain at a glance
+
+```text
+ [1] UAF in the slot array     do_retire frees record->data, clears active, keeps the pointer
+      │  View/Edit only validate the pointer  →  stale chunk still readable/writable
+      ▼
+ [2] Unsorted bin              retire a 0x500 chunk → View → main_arena+0x60 (libc+0x21ace0)
+      ▼
+ [3] tcache poison 0x50        Create returns a chunk overlapping a stale record_t
+      │  fake {name[32], data, capacity, length, active=1}  →  arbitrary read/write
+      ▼
+ [4] PIE base                  __environ (libc+0x222200) → saved return of do_edit (low bits 0xecd)
+      │  leave;ret pivot → ROP chain out of the top chunk
+      ▼
+ [5] seccomp                   openat/read/write only (execve = KILL)
+      │  stage 2: mprotect RWX + shellcode using openat as a path-existence oracle
+      └─▶ /vault/bootstrap.secret
+          FLAG{Vho5y6k77qCeMpPxrVkAotEyzgEGXTiE}
+```
+
 ## Reconnaissance
 
 1. Surface and seccomp.
