@@ -9,7 +9,6 @@
 | **Target** | `10.3.2.167:8080` — Apache Tomcat (Novellent HR Portal) |
 | **Flags** | 5 flags — `FLAG{7a3f8c1e2b9d4f6a8e5c2d1f3b7a9e4c}`<br>`FLAG{l0g4sh3ll_r0de_th3_br0adcast}`<br>`FLAG{mysqld_as_r00t_1s_a_bad_1d3a}`<br>`FLAG{git_h1st0ry_k33ps_th3_t00lkit}`<br>`FLAG{f0rg3d_th3_dec1s10n_3ngin3}` |
 
-![Challenge brief](../assets/machine-breaker.png)
 
 ## TL;DR
 
@@ -263,4 +262,4 @@ Redis root RDB write -> authorized_keys -> sudoedit CVE-2023-22809 -> kill-key
 
 ---
 
-*Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance (10.3.2.167), which expired at the end of the event; transcripts are the ones captured during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal brief screenshot was captured from that board.*
+*Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance (10.3.2.167), which expired at the end of the event; transcripts are the ones captured during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
