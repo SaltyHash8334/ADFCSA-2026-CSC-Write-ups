@@ -9,6 +9,8 @@
 | **Target** | `10.1.171.169:1337` — Brackwater CX-7 custody co-processor (raw line-oriented TCP) |
 | **Flag** | `FLAG{cx7_crt_fault_lll_0a46584d08f800f3}` |
 
+**Print edition:** [`pdf/chain-of-custody.pdf`](../pdf/chain-of-custody.pdf)
+
 
 ## TL;DR
 
