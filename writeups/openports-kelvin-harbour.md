@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Competition** | ADF CSA Cyber Skills Challenge 2026 (CSC) |
-| **Mission** | — (off-board; documented from original event delivery) |
+| **Mission** | Off-board task (original CSC delivery) |
 | **Category** | Web Exploitation (WX) |
 | **Difficulty** | Proficient · 5 flags (off-board task) |
 | **Target** | `10.7.56.133:3000` — Werkzeug/3.1.9 (Python 3.11.16) |
