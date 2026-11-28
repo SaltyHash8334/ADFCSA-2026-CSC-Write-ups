@@ -48,6 +48,25 @@ The site is a thin web wrapper over an emulated legacy query engine that consume
 |---|---|---|
 | `FLAG{M41nfr4m3_Br34ch_1n_Pr0gr3ss}` | (assembled) | `RESTRICTED_RECORDS`, three `TOP_SECRET` records concatenated in order |
 
+## Attack chain at a glance
+
+```text
+ [1] Front  Flask/Werkzeug :5000        /search, /api/login, /api/command
+      │  parameterised SQL (no injection) ; login sleeps 10–20 s ; session-token gate
+      │  the search value is spliced into a FIXED-WIDTH legacy command record
+      ▼
+ [2] Engine  legacy query parser        ~48 chars of "%" overruns into a second command
+      │  "%"*48 + "HELP" executes HELP → its reply renders as extra search rows
+      │  HELP / LIST enumerate commands and datasets
+      ▼
+ [3] Log  ACCESS_LOG dataset            QUERY ACCESS_LOG LOG_ID 11
+      │  "SYSADMIN … QUERY RESTRICTED_RECORDS … SUCCESS"
+      ▼
+ [4] Data  RESTRICTED_RECORDS           ACL compares the raw token, not the resolved object
+      └─▶ QUERY 'RESTRICTED_RECORDS'  →  three fragments, concatenated in ID order
+          FLAG{M41nfr4m3_Br34ch_1n_Pr0gr3ss}
+```
+
 ## Reconnaissance
 
 ```bash
