@@ -49,6 +49,22 @@ the three cryptographic primitives in the firmware are each just weak enough to 
 the others. The bench was isolated — no internet, no other hosts — so every interaction went over a
 single long-lived TCP connection to port 9000.
 
+## Attack chain at a glance
+
+```text
+ [1] SIGN ×200 over one connection    nonce = sha256(seed ‖ 0x00 ‖ manifest) mod 2^(256−8)
+      │  top byte of k is always zero  →  Hidden Number Problem
+      ▼
+ [2] LLL lattice (dim 82)              recovers the unit private key ; d·G == INFO pubkey
+      ▼
+ [3] CONTROL challenge signed          proves key possession (SIGN_TAG ≠ CONTROL_TAG blocks replay)
+      ▼
+ [4] UNSEAL                            CBC padding oracle over IV' ‖ ct_i
+      │  "seal intact" vs E07 bad padding ; 6,176 queries
+      └─▶ 3-block sealed master configuration
+          FLAG{e87af542e022f366ddc4285f9326331e869a04d6}
+```
+
 ## Reconnaissance
 
 1. Connect and observe the boot animation, then send `INFO`.
