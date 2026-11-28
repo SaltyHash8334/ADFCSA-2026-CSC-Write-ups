@@ -1,0 +1,12 @@
+# Nmap 7.991 scan initiated Sat Nov 28 22:32:25 2026 as: /usr/lib/nmap/nmap --privileged -Pn -n -p- --open --min-rate 3000 -oN open-ports-nmap.txt 10.0.219.117
+Nmap scan report for 10.0.219.117
+Host is up (0.020s latency).
+Not shown: 65513 closed tcp ports (reset), 18 filtered tcp ports (no-response)
+Some closed ports may be reported as filtered due to --defeat-rst-ratelimit
+PORT     STATE SERVICE
+21/tcp   open  ftp
+22/tcp   open  ssh
+80/tcp   open  http
+9876/tcp open  sd
+
+# Nmap done at Sat Nov 28 22:32:33 2026 -- 1 IP address (1 host up) scanned in 8.40 seconds
