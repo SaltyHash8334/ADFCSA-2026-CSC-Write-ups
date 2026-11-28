@@ -43,6 +43,31 @@ Saltmarch keeps The Broadcaster's command platform current. The deployment crede
 | Directory | idp-01 `10.20.40.20:389` | reached from ci-01 | `sshPrivateKeyPEM` + directory flag 4 |
 | Vault | vault-01 `10.20.40.30` | reached from ci-01 | length extension → maintenance token → SSH → pager escape → root |
 
+
+### Chain at a glance
+
+```text
+ [1] Portal 10.20.10.10:443 (also 10.20.20.10)   Host header selects tenant
+      │  admin tenant concatenates display name into render_template_string → Jinja SSTI
+      ├─▶ Breakwater_1  FLAG{br34kp01nt_br0adcast3r_f00th0ld}   + DB creds
+      ▼
+ [2] Reporting  data-01 10.20.20.20   id= → SELECT … WHERE category = '<label>'
+      │  SECURITY DEFINER public.admin_exec(cmd) → COPY … FROM PROGRAM → RCE
+      ├─▶ Breakwater_2  FLAG{s3c0nd_0rd3r_br0adcast3r_r3l4y}   + .deploy/ci_token
+      ▼
+ [3] Build  ci-01 10.20.30.10 (also 10.20.40.10)   X-Deploy-Token
+      │  artifact → tar tzf /work/<artifact> run by /opt/ci/jailer as root, chroot keeps /proc
+      ├─▶ Breakwater_3  FLAG{j41lbr34k_br0adcast3r_bu1ld_ch41n}   + ldap_bind.conf
+      ▼
+ [4] Directory  idp-01 10.20.40.20:389   uid=vault-operator
+      ├─▶ Breakwater_4  FLAG{ld4p_b1nd_br0adcast3r_vault_k3y}   + sshPrivateKeyPEM
+      ▼
+ [5] Vault  vault-01 10.20.40.30   mac = sha256(SECRET ‖ msg) → length extension ";scope=admin"
+      │  provision key → sudo systemctl status * → less → !sh
+      ├─▶ Breakwater_5  FLAG{br0adcast_adm1ssion_k3y!}
+      └─▶ crown  FLAG{891de74b9da642098dcdc5a02cb7ace1}
+```
+
 ## Flag ledger
 
 | Flag | Slot | Host / path |
