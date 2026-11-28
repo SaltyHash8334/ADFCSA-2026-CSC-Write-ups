@@ -9,6 +9,8 @@
 | **Target** | `<access-ip>:2222` — OpenSSH (Bramblewick ops-jump-01) |
 | **Flags** | 6 flags — `FLAG{6c53d8b893a2cc1cb6d6049baeb2f65804c7f24311f84d79aa0cddb5981b85b6}`<br>`FLAG{e7cebac56eced4ff79c2dd13d6960f58}`<br>`FLAG{f6ff0c1ffcc90b38a31b233091e3de99}`<br>`FLAG{ba6caf28fa728157df2611a702cd718f}`<br>`FLAG{01a754c4bb0bcf2419e2e3c654d48c93}`<br>`FLAG{4cf6cd2841832ba36a44fabe8d31172a}` |
 
+**Print edition:** [`pdf/the-silence-after.pdf`](../pdf/the-silence-after.pdf)
+
 
 ## TL;DR
 
