@@ -97,7 +97,7 @@ The settle hop was the slowest, and the blocker was a reading error, not a broke
 
 ## The breakthrough
 
-CONNOR's distinction — the "settlement manifest key" is what you find *on* the host, not the credential that gets you there — reset the question from "why is the key broken?" to "which access mechanism is right?". The answer was a service-account name unrelated to the key's comment.
+Our own distinction — the "settlement manifest key" is what you find *on* the host, not the credential that gets you there — reset the question from "why is the key broken?" to "which access mechanism is right?". The answer was a service-account name unrelated to the key's comment.
 
 ## Exploitation
 
@@ -170,7 +170,7 @@ Validation: the settlement manifest key is root-only at `/root/.settlement/manif
 
 The last hop's credential comment was a decoy. On these estates a key comment is decoration; the authorised account is whatever the remote `authorized_keys` says, and that can be a service name unrelated to the comment. A key rejected for the comment's name is not proof of a broken image — verify the key is really offered (user-owned 0600 file), test every harvested key together, and sweep service-account names. The final privesc was a `NOPASSWD` python3 sudo rule, and the crown jewel was root-only at `/root/.settlement/manifest.key`, not in the service account's home.
 
-Across the six hops the pattern repeated: **each host's credential store was the next host's key, in a different medium** — a DSN file (portal), a shadowed SECURITY DEFINER function (DB), a Redis key (cache → build), a root-only key file (build → settle). The DB was a privilege-escalation puzzle rather than a SQLi puzzle: the signal was the function *ACL* (a `SECURITY DEFINER` function calling an unqualified callee, with `CREATE` on `public` for the low-privilege role), and shadowing that callee was what ran our body in the definer context. On build, the privesc was a permissions bug, not a binary bug — the SUID `checker` was a copy of coreutils `id`, while the real path was a root cron script inside a group-writable directory. The settle blocker was a reading error, not a broken image, and CONNOR's distinction — the "settlement manifest key" is what you find *on* the host, not the credential that gets you there — reset the question from "why is the key broken?" to "which access mechanism is right?".
+Across the six hops the pattern repeated: **each host's credential store was the next host's key, in a different medium** — a DSN file (portal), a shadowed SECURITY DEFINER function (DB), a Redis key (cache → build), a root-only key file (build → settle). The DB was a privilege-escalation puzzle rather than a SQLi puzzle: the signal was the function *ACL* (a `SECURITY DEFINER` function calling an unqualified callee, with `CREATE` on `public` for the low-privilege role), and shadowing that callee was what ran our body in the definer context. On build, the privesc was a permissions bug, not a binary bug — the SUID `checker` was a copy of coreutils `id`, while the real path was a root cron script inside a group-writable directory. The settle blocker was a reading error, not a broken image, and Our own distinction — the "settlement manifest key" is what you find *on* the host, not the credential that gets you there — reset the question from "why is the key broken?" to "which access mechanism is right?".
 
 ## Traps and gotchas
 
