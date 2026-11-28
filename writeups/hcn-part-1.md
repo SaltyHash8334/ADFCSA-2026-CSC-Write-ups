@@ -218,7 +218,7 @@ rules out a missing tail, and the decoded plaintext `4r9hH.._wH0_P01S0n3D_7H3_w3
   sizes are identical each round, so the flag is not a transcription artifact, and the `Finished.`
   terminator confirms the message has no missing tail.
 - **The SSH credential was a short-list guess, not a wordlist attack.** The failed-auth path has a
-  ~2 s PAM delay, which makes brute force impractical and hinted that the credential was weak and
+  ~2 s PAM delay, which makes brute force impractical and suggested that the credential was weak and
   guessable — `ctf:password` landed within a handful of attempts.
 
 ## Traps and gotchas
