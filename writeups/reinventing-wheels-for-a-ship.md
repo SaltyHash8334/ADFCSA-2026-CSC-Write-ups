@@ -9,6 +9,8 @@
 | **Target** | `10.1.158.90` — web checker `:5000`, SSH relay `:22` |
 | **Flag** | `FLAG{re1nv3nt10n_helps_learn1ng}` |
 
+**Print edition:** [`pdf/reinventing-wheels-for-a-ship.pdf`](../pdf/reinventing-wheels-for-a-ship.pdf)
+
 
 ## TL;DR
 
