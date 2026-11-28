@@ -44,6 +44,25 @@ the flag and writes it to `/dev/null`. We read the unreadable binary from its ow
 be driven through a pty (pexpect + `sshpass`) — `ssh host 'cmd'` loops on `Invalid choice` forever
 without a tty.
 
+## Attack chain at a glance
+
+```text
+ [1] Forced menu shell        ctfuser → limited_shell.sh ; SHELL=/bin/bash less "$LOGDIR/syslog"
+      │  the pager's "!" prompt is a shell ; "!bash" is blocked by a root .bash_profile
+      │  "!dash -c '…'" is NOT (dash never reads .bash_profile)
+      ▼
+ [2] Root is a decoy          sudo -n -l = (ALL) NOPASSWD: /bin/false ; sudo 1.9.13p3 (too old)
+      │  no SUID, no caps, no writable cron, /etc/shadow and /root unreadable
+      ▼
+ [3] The real target          ---x--x--x root /home/ctfuser/flag_writer (execute-only, not setuid)
+      │  LD_PRELOAD honoured → constructor(101) memcpy's the binary's r--p/r-xp pages
+      ▼
+ [4] Dump shows               EVP_aes_128_cbc ; "Failed to write to /dev/null"
+      │  the binary AES-128-CBC-decrypts the flag and throws it into /dev/null
+      │  renaming /dev/null aborts it → hook write(fd>2) and mirror it
+      └─▶ FLAG{0s_3xpl0itat1on_P@th_FTW}
+```
+
 ## Reconnaissance
 
 1. Land in the wrapper and read it (it is world-readable).
