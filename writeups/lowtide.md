@@ -9,7 +9,6 @@
 | **Target** | `10.7.80.101:8090` — Continuence (Confluence mock) knowledge portal |
 | **Flag** | `FLAG{Tfw_R3d1s_R00t_Wr1t3_2_SSH}` |
 
-![Challenge brief](../assets/lowtide.png)
 
 ## TL;DR
 
@@ -212,4 +211,4 @@ The chain itself was a lesson in reading the environment rather than attacking i
 
 ---
 
-*Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance (10.7.80.101), which expired at the end of the event; transcripts are the ones captured during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal brief screenshot was captured from that board.*
+*Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance (10.7.80.101), which expired at the end of the event; transcripts are the ones captured during the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
