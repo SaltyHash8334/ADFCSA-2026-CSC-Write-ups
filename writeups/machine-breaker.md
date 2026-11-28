@@ -9,6 +9,8 @@
 | **Target** | `10.3.2.167:8080` — Apache Tomcat (Novellent HR Portal) |
 | **Flags** | 5 flags — `FLAG{7a3f8c1e2b9d4f6a8e5c2d1f3b7a9e4c}`<br>`FLAG{l0g4sh3ll_r0de_th3_br0adcast}`<br>`FLAG{mysqld_as_r00t_1s_a_bad_1d3a}`<br>`FLAG{git_h1st0ry_k33ps_th3_t00lkit}`<br>`FLAG{f0rg3d_th3_dec1s10n_3ngin3}` |
 
+**Print edition:** [`pdf/machine-breaker.pdf`](../pdf/machine-breaker.pdf)
+
 
 ## TL;DR
 
