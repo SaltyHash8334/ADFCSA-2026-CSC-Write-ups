@@ -47,6 +47,25 @@ and the checker tests properties, not vulnerabilities. Two of those properties a
 in the spec — the x86-64 arch (on an arm64 host) and the plain-text push echo — and both only surfaced
 by failing the checker once.
 
+## Attack chain at a glance
+
+```text
+ [1] Build the runner        PUT /image/push/{tag} → 201 + TAG AS PLAIN TEXT (not JSON)
+      │                     POST /container/run → raw stdout, 200 (non-zero exit = non-2xx)
+      │                     GET /flag → 200
+      ▼
+ [2] Run safely              root ThreadingHTTPServer ; manual multipart parse
+      │  defensive tar extraction (skip devices, drop ".."/absolute, recreate symlinks)
+      │  unique run dir, removed afterwards
+      │  argv via shlex.split + /usr/sbin/chroot ; killpg on timeout
+      ▼
+ [3] Checker probes          forward a port with ssh -R, GET /check?port=<forwarded>
+      │  the supplied image carries /uwu.com, a Cosmopolitan APE filter (stdin → U/u quadruples)
+      ▼
+ [4] What the hidden tests do cat /etc/os-release ; sh -c /uwu.com</etc/os-release
+      └─▶ "Check successful!" → FLAG{re1nv3nt10n_helps_learn1ng}
+```
+
 ## Reconnaissance
 
 1. Read the front-end and the contract.
