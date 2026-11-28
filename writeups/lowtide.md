@@ -49,6 +49,24 @@ The cooperative's most sensitive data is the release manifest on an internal Red
 
 (`FLAG{m3th0d_s3rv3r_t0_r00t}` is the brief's *flag format* — the roadmap, not the flag itself; the recovered value is the one above.)
 
+### Chain at a glance
+
+```text
+ [1] Edge  edge-collab-01 10.7.80.101:8090   Continuence (Confluence mock)
+      │  ${…exec("cmd")…} in a path is run with bash -c → RCE as the portal user
+      │  container is dual-homed (eth1 on the ops VLAN)
+      ▼
+ [2] Ops VLAN  ops-metrics-01 172.31.0.2:3000   Grafana 8.3.0 mock
+      │  CVE-2021-43798 plugin-asset traversal → /entrypoint.sh
+      │  reveals the auth client + Redis endpoint
+      ▼
+ [3] Ops VLAN  ops-cache-01 172.31.0.3:6379   Redis, reachable only from the portal
+      │  runs as root → CONFIG SET dir/dbfilename → write root authorized_keys
+      │  token recovered from /proc/cmdline of the running process
+      └─▶ ssh root@ops-cache-01 → /root/release_manifest.txt
+          FLAG{Tfw_R3d1s_R00t_Wr1t3_2_SSH}
+```
+
 ## Reconnaissance
 
 ```bash
