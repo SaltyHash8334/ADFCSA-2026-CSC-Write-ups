@@ -9,7 +9,6 @@
 | **Target** | `10.4.90.253:8080` — Kelptide "Report Composer" (Node 18.20.8, Express 4.22.3, EJS 3.1.6) |
 | **Flag** | `FLAG{9f3c1a7e0d5b48627ea1c4f0b6d29e3a}` |
 
-![Challenge brief](../assets/composers-block.png)
 
 ## TL;DR
 
@@ -265,5 +264,4 @@ curl -s -X POST http://10.4.90.253:8080/api/report/render \
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (10.4.90.253), which expired at the end of the event; transcripts are the ones captured during the
-solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal
-brief screenshot was captured from that board.*
+solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
