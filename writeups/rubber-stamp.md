@@ -9,6 +9,8 @@
 | **Target** | `10.3.181.12:9000` — Tollwright TM-7 freight-seal terminal, `TW-ATTEST/2` line-framed JSON |
 | **Flag** | `FLAG{e87af542e022f366ddc4285f9326331e869a04d6}` |
 
+**Print edition:** [`pdf/rubber-stamp.pdf`](../pdf/rubber-stamp.pdf)
+
 
 ## TL;DR
 
