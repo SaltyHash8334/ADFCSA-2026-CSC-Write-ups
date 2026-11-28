@@ -9,7 +9,6 @@
 | **Target** | `10.7.156.46` — single host; `21/tcp`, `22/tcp`, `80/tcp`, `9876/tcp` open |
 | **Flag** | `FLAG{4}` |
 
-![Challenge brief](../assets/open-ports.png)
 
 ## TL;DR
 
@@ -290,5 +289,4 @@ tool's opinion.
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (`10.7.156.46`), which expired at the end of the event; transcripts are the ones captured during
-the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the
-portal brief screenshot was captured from that board.*
+the solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
