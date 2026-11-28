@@ -9,7 +9,6 @@
 | **Target** | `10.3.57.212:8080` — NordkapPortal/6.4 (builder `release-control` 4.1.7) |
 | **Flag** | `FLAG{a3f9c1e07d4b26885f0ac1de93427b61}` |
 
-![Challenge brief](../assets/cold-feet.png)
 
 ## TL;DR
 
@@ -297,5 +296,4 @@ manifest = P + pad1.decode("latin-1") + "." + b64 + "." + tag
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (10.3.57.212), which expired at the end of the event; transcripts are the ones captured during the
-solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal
-brief screenshot was captured from that board.*
+solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
