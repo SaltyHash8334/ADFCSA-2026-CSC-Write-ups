@@ -9,6 +9,8 @@
 | **Target** | `10.0.54.237:9700` — provisioning-vault daemon |
 | **Flag** | `FLAG{Vho5y6k77qCeMpPxrVkAotEyzgEGXTiE}` |
 
+**Print edition:** [`pdf/unfathomable.pdf`](../pdf/unfathomable.pdf)
+
 
 ## TL;DR
 
