@@ -45,6 +45,25 @@ The handout shipped the entire build, including the plugin source, which made th
 prove the weakness, then fix it correctly" target rather than a reverse-engineering exercise. The
 critical artefact was `init-wordpress.sh`, which seeds the admin and database credentials.
 
+## Attack chain at a glance
+
+```text
+ [1] newsflash/v1 REST         all four routes: 'permission_callback' => '__return_true'
+      │  read/delete feed a client path to file_get_contents() / wp_delete_file()
+      ├─▶ POST …/media/read {"file_path":"/etc/passwd"}  →  file disclosure, no auth
+      ▼
+ [2] upload                    unchecked extension → .php into wp-content/uploads/
+      ▼
+ [3] www-data RCE              → securecoder:securecoder99 (sudo NOPASSWD: ALL) → root
+      │  root finds NO flag file: this is a fix-it task
+      ▼
+ [4] Grader on TCP/4000        functionality: /, /media-manager/, media/list must stay 200
+      │  exploitation: media/read|delete|upload unauthenticated must fail
+      │  patched: can_manage_media() + safe_media_path() realpath confinement + extension allow-list
+      └─▶ [PASSED] Application is SECURE and functional!
+          FLAG{6ed8245c60ec4abb4fd2bf0821d45165}
+```
+
 ## Reconnaissance
 
 1. Port scan.
