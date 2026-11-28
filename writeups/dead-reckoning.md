@@ -9,7 +9,6 @@
 | **Target** | `10.6.245.216:7731` — Kesselmaas telemetry relay daemon |
 | **Flag** | `FLAG{a3f1c9e07b42d85f6c1e9ab74d02f318}` |
 
-![Challenge brief](../assets/dead-reckoning.png)
 
 ## TL;DR
 
@@ -289,5 +288,4 @@ returning the flag only after the gate was armed — the exact behaviour the sta
 
 *Evidence provenance: this write-up reconstructs the engagement on the original CSC lab instance
 (`10.6.245.216`), which expired at the end of the event; transcripts are the ones captured during the
-solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board, and the portal
-brief screenshot was captured from that board.*
+solve. The challenge has since been re-published on the ADFCSA 2026 Write-Ups board.*
