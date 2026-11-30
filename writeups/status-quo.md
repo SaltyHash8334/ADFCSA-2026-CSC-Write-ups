@@ -32,15 +32,24 @@ of changing its vocabulary.
 
 ## The brief
 
-> The task sits in *Trust Exploited*, the Relay-supplier tier. StatusForge is the report-generation
-> gateway that stitches operational reports together from a set of internal services; its
-> administrator console can preview a report by handing the server a URL. The taskforce needs the
-> signing manifest key that the renderer reads at runtime, returned in `FLAG{...}` form. The gateway
-> is exposed at `http://<ip>:5000`.
+> Tindermark Systems presents itself as a mid-size developer-tooling company, but the taskforce has
+> placed it among the Relay's vendor fronts — the software firms that quietly build and sign for The
+> Broadcaster. Its internal status and reporting platform, StatusForge, grew an admin report preview
+> feature in a rushed release that never got its security review, and that preview reaches further
+> into the reporting backend than Tindermark would like anyone to know.
+>
+> Your handler, ANCHOR, has cleared the job under the mandate covering Broadcaster-run infrastructure.
+> The internal reporting service maintains a cryptographic signing manifest at a protected path inside
+> the reporting backend — the key that lets Tindermark vouch for the Relay's paperwork. Recover the
+> key from that file. The platform exposes an HTTP API on TCP port 5000; the report preview workflow
+> can reach the internal renderer at `render-internal:8000`, where render jobs use
+> `/jobs/render?template=TEXT`. Begin by understanding how the authentication model is constructed.
+>
+> **Objective:** recover the key from the signing manifest file. **Flag format:**
+> `FLAG{[0-9a-f]{32}}` — submit the raw value recovered from the manifest key file.
 
-**Flag format:** `FLAG{32_lowercase_hex_characters}` · **Skills:** Web Exploitation — JWT algorithm
-confusion, SSRF allowlist bypass, Jinja2 sandbox escape · **Est. time:** 120 min · **Category:**
-Penetration
+**Skills:** Web Exploitation (WX) · **Est. time:** 120 min · **Category:** Penetration ·
+**Proficiency:** Proficient · **Points:** 210
 
 ## What we were looking at
 
@@ -53,9 +62,14 @@ Penetration
 | Credentials | none needed — the signing key is published and the token is forged |
 | Flag-bearing artefact | `/srv/secrets/manifest.key` inside the renderer container |
 
-The service describes itself in three parts: a public web tier, an auth service that issues and
-verifies tokens, and a renderer that does the actual work of assembling a report from an
-internal-only address. Everything worth having is behind the renderer; the web tier is only a gate.
+Tindermark Systems is the mid-size developer-tooling firm the taskforce classifies as a Relay vendor
+front — one of the software companies that quietly builds and signs for The Broadcaster. StatusForge
+is its internal status-and-reporting platform, and the admin "report preview" feature is the piece
+that shipped in a rush release without a security review. The service describes itself in three
+parts: a public web tier, an auth service that issues and verifies tokens, and a renderer that does
+the actual work of assembling a report from an internal-only address. Everything worth having — the
+cryptographic signing manifest at `/srv/secrets/manifest.key` — sits behind the renderer; the web
+tier is only a gate.
 
 ## Chain at a glance
 
